@@ -144,6 +144,29 @@ html.dragging,html.dragging *{cursor:grabbing!important;-webkit-user-select:none
 .day.wk .mini{background:var(--surface)}
 .mini:hover{background:var(--soft)}
 .mini small{display:block;color:var(--muted);font-weight:500}
+/* v4: round 2 */
+.modal.cardm{overflow:auto;overscroll-behavior:contain}
+.modal.cardm .mh{max-height:none;overflow:visible;flex:none}
+.modal.cardm .mt{position:sticky;top:0;z-index:2;background:var(--surface);flex:none}
+.modal.cardm .mb{overflow:visible;flex:1 0 auto;min-height:0}
+.modal.cardm .mf{position:sticky;bottom:0;z-index:2;flex:none}
+.modal.pk{overflow:hidden;height:min(780px,100%)}
+.modal.pk .mh{max-height:none;overflow:visible;flex:none;position:static}
+.modal.pk .mb{flex:1 1 0;min-height:260px;overflow:auto}
+.mvbox{border:2px dashed var(--accent);border-radius:10px;padding:8px 10px;margin:4px 0 8px;background:var(--surface2)}
+.vp{padding:0;margin-bottom:8px;overflow:hidden}
+.vp .vbody{padding:0 14px 12px;border-top:1px solid var(--line)}
+.vhead{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:10px 14px;text-align:left;color:inherit;min-height:48px}
+.vhead:hover{background:var(--surface2)}
+.vh-main{display:flex;flex-direction:column;min-width:0;flex:1}.vh-main b{font-size:15px}.vh-main small{color:var(--muted)}
+.vh-sum{font-size:12px;color:var(--muted);font-weight:600;text-align:right}
+.vh-chev{width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 4px 3px 2px;flex:none;transition:transform .15s}
+.vhead[aria-expanded="true"] .vh-chev{transform:rotate(-135deg);margin-top:5px}
+.gcls{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.stag{display:inline-block;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom;font-size:10.5px;font-weight:700;border:1px solid var(--line);border-left:3px solid var(--c);border-radius:5px;padding:0 5px;margin-left:4px}
+.seg{display:flex;gap:4px}
+.hd .lnk{border:0;background:none;color:var(--muted);font-size:11.5px;font-weight:700;text-decoration:underline;padding:2px 6px}
+@media (max-width:560px){.vh-sum{display:none}.vhead{flex-wrap:wrap}.vh-main small::after{content:" · " attr(data-s)}}
 /* v3: visit-to-card link: summary cards, tiles, picker, footage groups */
 .csum{display:flex;flex-direction:column;gap:3px;text-align:left;min-width:0}
 .csum .cs-camp{font-size:10.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
@@ -637,7 +660,8 @@ function lnField(d,i){
  return `<select data-d="ln" data-i="${i}" aria-label="Level label"><option value="">Automatic</option>${opts.map(x=>`<option ${d.ln===x.n?"selected":""}>${esc(x.n)}</option>`).join("")}</select>`;
 }
 const uid=()=>Date.now()*100+Math.floor(Math.random()*100);
-let state={addOwner:false,thNew:{n:"",cov:"",pil:[],fn:1,fp:"week"},thEdit:null,thDel:null,tab:"ideas",camp:"All",owner:"All",modal:null,mtab:"brief",panel:null,y:2026,m:10,cy:2026,cm:10,sel:"2026-11-10",fprog:"All",faud:"All",fsite:"All",delSure:false,newCamp:{c:SWATCH[0]},mixKey:"2026-11",ty:2026,tm:10,shotFor:{},peek:{},moveShot:null,pk:null};
+const NOWD=new Date(),TDS=NOWD.getFullYear()+"-"+String(NOWD.getMonth()+1).padStart(2,"0")+"-"+String(NOWD.getDate()).padStart(2,"0");
+let state={addOwner:false,thNew:{n:"",cov:"",pil:[],fn:1,fp:"week"},thEdit:null,thDel:null,tab:"ideas",camp:"All",owner:"All",modal:null,mtab:"brief",panel:null,y:NOWD.getFullYear(),m:NOWD.getMonth(),cy:NOWD.getFullYear(),cm:NOWD.getMonth(),sel:TDS,fprog:"All",faud:"All",fsite:"All",delSure:false,newCamp:{c:SWATCH[0]},mixKey:TDS.slice(0,7),ty:NOWD.getFullYear(),tm:NOWD.getMonth(),vopen:{},vgroup:"class",addClass:{},shotFor:{},peek:{},moveShot:null,pk:null};
 let nextId=100,dragId=null;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -709,15 +733,15 @@ function tilesHtml(v,sel,act,idx){const lk=cards.filter(c=>c.visit===v.id),at=id
 function visBadge(c){const v=visitOf(c);if(!v)return"";const lid=cards.filter(x=>x.visit===v.id).map(x=>x.id),rel=v.shots.filter(s=>{const k=shotCard(s);return k===c.id||k===null||!lid.includes(k)}),d=rel.filter(s=>s.d).length;
  return `<div class="vbadge"><span class="badge ${rel.length&&d===rel.length?"ok":""}">Visit ${esc(sd(v.date))}${rel.length?` · ${d}/${rel.length} shot`:""}</span></div>`}
 function pickRows(){const p=state.pk,v=visits.find(x=>x.id===p.v),q=p.q.toLowerCase();
- const list=cards.filter(c=>c.visit!==p.v&&(!p.camp||c.camp===p.camp)&&(!p.unl||!c.visit)&&(!p.need||NEEDF.includes(c.status))&&(c.title+" "+c.goal+" "+c.camp).toLowerCase().includes(q)).sort((a,b)=>(a.post||"9").localeCompare(b.post||"9"));
- return list.map(c=>`<button type="button" class="pkrow" style="--c:${colr(c.camp)}" data-act="pklink" data-id="${c.id}">${cardSum(c,{vdate:v&&v.date,vis:true})}<span class="btn sm">Link</span></button>`).join("")||'<div class="empty" style="padding:14px">Nothing matches. Clear the search, or untick "Not linked yet" to see pieces that are on another visit.</div>'}
+ const list=cards.filter(c=>c.visit!==p.v&&(!c.post||c.post>=TDS)&&(!p.camp||c.camp===p.camp)&&(!p.unl||!c.visit)&&(!p.need||NEEDF.includes(c.status))&&(c.title+" "+c.goal+" "+c.camp).toLowerCase().includes(q)).sort((a,b)=>(a.post||"9").localeCompare(b.post||"9"));
+ return list.map(c=>`<button type="button" class="pkrow" style="--c:${colr(c.camp)}" data-act="pklink" data-id="${c.id}">${cardSum(c,{vdate:v&&v.date,vis:true})}<span class="btn sm">Link</span></button>`).join("")||'<div class="empty" style="padding:14px">No upcoming piece matches. Clear the search, or untick "Not linked yet" to see pieces that are on another visit.</div>'}
 function pickHtml(){const p=state.pk,v=p&&visits.find(x=>x.id===p.v);if(!v)return"";
- return `<div class="ov top2 sheet-ov" id="ov2"><div class="modal pk" role="dialog" aria-modal="true" aria-label="Link content to this visit" tabindex="-1"><div class="mh"><div class="head"><h3>Link content to ${esc(v.site)} · ${esc(fmt(v.date))}</h3><button class="x" data-act="closepanel" aria-label="Close">${ICON.x}</button></div><p class="sub" style="margin:0">Pick the pieces this visit will feed. Each row shows the campaign, the goal and when it posts.</p>
+ return `<div class="ov top2 sheet-ov" id="ov2"><div class="modal pk" role="dialog" aria-modal="true" aria-label="Link content to this visit" tabindex="-1"><div class="mh"><div class="head"><h3>Link content to ${esc(v.site)} · ${esc(fmt(v.date))}</h3><button class="x" data-act="closepanel" aria-label="Close">${ICON.x}</button></div><p class="sub" style="margin:0">Pick the pieces this visit will feed. Each row shows the campaign, the goal and when it posts. Only upcoming pieces are listed: posting today or later, or not dated yet.</p>
  <div class="tools"><input type="text" class="grow" id="pkq" data-pk="q" value="${esc(p.q)}" placeholder="Search title, goal or campaign" aria-label="Search" autocomplete="off"><select data-pk="camp" aria-label="Campaign"><option value="">All campaigns</option>${camps.map(k=>`<option ${p.camp===k.n?"selected":""}>${esc(k.n)}</option>`).join("")}</select></div>
  <div class="tools"><label><input type="checkbox" data-pk="unl" ${p.unl?"checked":""}> Not linked yet</label><label><input type="checkbox" data-pk="need" ${p.need?"checked":""}> Still needs footage (Ideas to To capture)</label></div></div>
  <div class="mb"><div class="pkbox" id="pklist">${pickRows()}</div></div></div></div>`}
-function footageTab(c){const v=visitOf(c),vs=visits.slice().sort((a,b)=>(a.date||"").localeCompare(b.date||""));
- const opt=vs.map(x=>{const n=cards.filter(k=>k.visit===x.id).length;return `<option value="${x.id}" ${c.visit===x.id?"selected":""}>${esc(fmt(x.date))} · ${esc(x.site)} · ${x.cls.length} class${x.cls.length===1?"":"es"} · feeds ${n} piece${n===1?"":"s"}</option>`}).join("");
+function footageTab(c){const v=visitOf(c),vs=visits.filter(x=>(x.date||"")>=TDS||x.id===c.visit).sort((a,b)=>(a.date||"").localeCompare(b.date||""));
+ const opt=vs.map(x=>{const n=cards.filter(k=>k.visit===x.id).length;return `<option value="${x.id}" ${c.visit===x.id?"selected":""}>${esc(fmt(x.date))}${(x.date||"")<TDS?" (past)":""} · ${esc(x.site)} · ${x.cls.length} class${x.cls.length===1?"":"es"} · feeds ${n} piece${n===1?"":"s"}</option>`}).join("");
  let box="";
  if(v){const lid=cards.filter(k=>k.visit===v.id).map(k=>k.id),mine=[],shared=[];let other=0;
   v.shots.forEach((s,i)=>{const k=shotCard(s);if(k===c.id)mine.push([s,i]);else if(k===null||!lid.includes(k))shared.push([s,i]);else other++});
@@ -802,29 +826,42 @@ function visitsView(){
  ${mnav("fmonth",state.cy,state.cm)}
  <p class="empty" style="padding:0 0 8px">The number on each day is how many classes meet.</p>
  <div class="vwrap"><div class="vleft"><div class="vcal cal-wrap">${grid}</div>
- <div class="vcards"><div class="hd lbl">Planned visits on ${esc(fmt(state.sel))} (${vs.length})</div>${vs.map(visitPanel).join("")||'<div class="panel"><h3>No visit planned</h3><p class="empty">Press Plan visit on a class to start one for this day and site.</p></div>'}</div></div>${det}</div>`;
+ <div class="vcards"><div class="hd lbl row" style="justify-content:space-between"><span>Planned visits on ${esc(fmt(state.sel))} (${vs.length})</span>${vs.length>1?`<span><button type="button" class="lnk" data-act="vall" data-v="1">Expand all</button><button type="button" class="lnk" data-act="vall" data-v="0">Collapse all</button></span>`:""}</div>${vs.map(x=>visitPanel(x,vs.length)).join("")||'<div class="panel"><h3>No visit planned</h3><p class="empty">Press Plan visit on a class to start one for this day and site.</p></div>'}</div></div>${det}</div>`;
 }
-function visitPanel(v){
+function visitPanel(v,total){
  const pieces=cards.filter(c=>c.visit===v.id),lid=pieces.map(c=>c.id);
  const cn=id=>{const c=classes.find(x=>x.id===id);return c?ft(c.time)+" "+c.name:""};
  const eff=s=>{const k=shotCard(s);return lid.includes(k)?k:null};
- const shotRow=(s,i)=>`<label class="check"><input type="checkbox" data-act="shot" data-id="${v.id}" data-v="${i}" ${s.d?"checked":""}><span>${esc(s.t)}${s.k?` <small>· ${esc(cn(s.k))}</small>`:""}</span>${pieces.length?`<button type="button" class="lnk" data-act="shotmoveopen" data-id="${v.id}" data-i="${i}" aria-expanded="${!!(state.moveShot&&state.moveShot.v===v.id&&state.moveShot.i===i)}">Move</button>`:""}<button class="x2" data-act="rmshot" data-id="${v.id}" data-v="${i}" aria-label="Remove item">${ICON.x}</button></label>${state.moveShot&&state.moveShot.v===v.id&&state.moveShot.i===i?`<div class="lbl">Move this item to</div>${tilesHtml(v,eff(s)||0,"shotmove",i)}`:""}`;
+ const open=state.vopen[v.id]!==undefined?state.vopen[v.id]:total===1;
+ const done=v.shots.filter(s=>s.d).length;
+ const head=`<button type="button" class="vhead" data-act="vtoggle" data-id="${v.id}" aria-expanded="${open}"><span class="vh-main"><b>${esc(v.site)}</b><small>Captured by ${esc(v.who)}</small></span><span class="vh-sum">${v.cls.length} class${v.cls.length===1?"":"es"} · ${done}/${v.shots.length} shot · ${pieces.length} piece${pieces.length===1?"":"s"}</span><i class="vh-chev" aria-hidden="true"></i></button>`;
+ if(!open)return `<div class="panel vp">${head}</div>`;
+ const byClass=state.vgroup==="class"||!pieces.length;
+ const moving=i=>state.moveShot&&state.moveShot.v===v.id&&state.moveShot.i===i;
+ const shotRow=(s,i)=>{const k=eff(s),kc=k?byId(k):null;return `<label class="check"><input type="checkbox" data-act="shot" data-id="${v.id}" data-v="${i}" ${s.d?"checked":""}><span>${esc(s.t)}${byClass&&kc?` <span class="stag" style="--c:${colr(kc.camp)}">${esc(kc.title||"Untitled idea")}</span>`:""}${!byClass&&s.k?` <small>· ${esc(cn(s.k))}</small>`:""}</span>${pieces.length?`<button type="button" class="lnk" data-act="shotmoveopen" data-id="${v.id}" data-i="${i}" aria-expanded="${!!moving(i)}">Move</button>`:""}<button class="x2" data-act="rmshot" data-id="${v.id}" data-v="${i}" aria-label="Remove item">${ICON.x}</button></label>${moving(i)?`<div class="mvbox"><div class="row" style="justify-content:space-between"><div class="lbl" style="margin:0">Move "${esc(s.t.length>40?s.t.slice(0,40)+"…":s.t)}" to</div><button type="button" class="lnk" data-act="shotmoveopen" data-id="${v.id}" data-i="${i}">Cancel</button></div>${tilesHtml(v,eff(s)||0,"shotmove",i)}</div>`:""}`};
+ const all=v.shots.map((s,i)=>[s,i]),empty=t=>`<div class="empty">${t}</div>`;
  let foot="";
- if(!pieces.length)foot=v.shots.map((s,i)=>shotRow(s,i)).join("");
- else{const gs=[...pieces.map(c=>({c,items:[]})),{c:null,items:[]}];v.shots.forEach((s,i)=>{const k=eff(s);gs.find(g=>(g.c?g.c.id:null)===k).items.push([s,i])});
-  foot=gs.filter(g=>g.c||g.items.length).map(g=>(g.c?`<div class="gh" style="--c:${colr(g.c.camp)}"><b>${esc(g.c.title||"Untitled idea")}</b> <small>· ${esc(g.c.formats.join(", ")||"No format")} · ${esc(stageName(g.c.status))}</small><div class="gg">${esc(g.c.goal||"No goal written yet")}</div></div>`:`<div class="gh" style="--c:var(--muted)"><b>Whole visit</b> <small>· shared by every linked piece</small></div>`)+(g.items.map(([s,i])=>shotRow(s,i)).join("")||'<div class="empty">No footage items for this piece yet.</div>')).join("")}
+ if(byClass){
+  foot=v.cls.map(id=>`<div class="gh gcls" style="--c:var(--accent)"><b>${esc(cn(id))}</b><button type="button" class="lnk" data-act="addhere" data-id="${v.id}" data-v="${id}">Add here</button></div>`+(all.filter(([s])=>s.k===id).map(([s,i])=>shotRow(s,i)).join("")||empty("No footage items for this class yet."))).join("");
+  const any=all.filter(([s])=>!v.cls.includes(s.k));
+  if(any.length||!v.cls.length)foot+=`<div class="gh gcls" style="--c:var(--muted)"><b>Any class</b><small>not tied to one class</small></div>`+(any.map(([s,i])=>shotRow(s,i)).join("")||empty("No footage items yet."));
+ }else{
+  const gs=[...pieces.map(c=>({c,items:[]})),{c:null,items:[]}];all.forEach(([s,i])=>{const k=eff(s);gs.find(g=>(g.c?g.c.id:null)===k).items.push([s,i])});
+  foot=gs.filter(g=>g.c||g.items.length).map(g=>(g.c?`<div class="gh" style="--c:${colr(g.c.camp)}"><b>${esc(g.c.title||"Untitled idea")}</b> <small>· ${esc(g.c.formats.join(", ")||"No format")} · ${esc(stageName(g.c.status))}</small><div class="gg">${esc(g.c.goal||"No goal written yet")}</div></div>`:`<div class="gh" style="--c:var(--muted)"><b>Whole visit</b> <small>· shared by every linked piece</small></div>`)+(g.items.map(([s,i])=>shotRow(s,i)).join("")||empty("No footage items for this piece yet."))).join("");
+ }
  const sel=lid.includes(state.shotFor[v.id])?state.shotFor[v.id]:0;
- return `<div class="panel"><div class="row" style="justify-content:space-between"><h3>${esc(v.site)}</h3><button class="btn ghost sm" data-act="delvisit" data-id="${v.id}">Remove visit</button></div>
+ return `<div class="panel vp open">${head}<div class="vbody"><div class="row" style="justify-content:flex-end"><button class="btn ghost sm" data-act="delvisit" data-id="${v.id}">Remove visit</button></div>
  <div class="row" style="margin:6px 0"><span class="lbl">Capture</span><select data-vf="who" data-id="${v.id}" aria-label="Who captures">${PEOPLE.map(p=>`<option ${v.who===p?"selected":""}>${p}</option>`).join("")}</select></div>
  <div class="lbl" style="margin-top:8px">Classes (${v.cls.length})</div>
  ${v.cls.map(id=>`<div class="check"><span>${esc(cn(id))}</span><button class="x2" data-act="rmcls" data-id="${v.id}" data-v="${id}" aria-label="Remove class">${ICON.x}</button></div>`).join("")}
- <div class="lbl" style="margin-top:10px">Footage needed (${v.shots.filter(s=>s.d).length} of ${v.shots.length} captured)</div>
+ <div class="row" style="justify-content:space-between;margin-top:10px"><div class="lbl" style="margin:0">Footage needed (${done} of ${v.shots.length} captured)</div>${pieces.length?`<div class="seg" role="group" aria-label="Organize footage by"><button type="button" class="chip sm" data-act="vgroup" data-v="class" aria-pressed="${byClass}">By class</button><button type="button" class="chip sm" data-act="vgroup" data-v="card" aria-pressed="${!byClass}">By card</button></div>`:""}</div>
  ${foot}
- ${pieces.length?`<div class="lbl" style="margin-top:8px">Add footage for</div>${tilesHtml(v,sel,"pickfor")}`:""}
- <form class="row" data-form="shot" data-id="${v.id}" style="margin-top:6px"><input type="text" class="grow" name="t" placeholder="Add footage item" aria-label="Footage item"><select name="k" aria-label="For which class"><option value="">Any class</option>${v.cls.map(id=>`<option value="${id}">${esc(cn(id))}</option>`).join("")}</select><button class="btn ghost sm" type="submit">Add</button></form>
+ <div class="lbl" style="margin-top:12px">Add footage item</div>
+ <form class="row" data-form="shot" data-id="${v.id}" style="margin-top:2px"><input type="text" class="grow" name="t" placeholder="Add footage item" aria-label="Footage item"><select name="k" aria-label="For which class"><option value="">Any class</option>${v.cls.map(id=>`<option value="${id}" ${state.addClass[v.id]===id?"selected":""}>${esc(cn(id))}</option>`).join("")}</select><button class="btn ghost sm" type="submit">Add</button></form>
+ ${pieces.length?`<div class="lbl" style="margin-top:8px">This item is for</div>${tilesHtml(v,sel,"pickfor")}`:""}
  <div class="lbl" style="margin-top:12px">Content this visit feeds (${pieces.length})</div>
  ${pieces.map(c=>`<div class="fcard" style="--c:${colr(c.camp)}"><button class="fc-main" data-act="open" data-id="${c.id}" aria-label="Open card ${esc(c.title||"Untitled idea")}">${cardSum(c,{vdate:v.date})}</button><div class="fc-act"><button class="btn ghost sm" data-act="peek" data-id="${c.id}" aria-expanded="${!!state.peek[c.id]}">${state.peek[c.id]?"Hide":"Peek"}</button><button class="x2" data-act="unlink" data-id="${c.id}" aria-label="Remove from this visit" title="Remove from this visit">${ICON.x}</button></div>${state.peek[c.id]?peekHtml(c):""}</div>`).join("")||'<div class="empty">Nothing linked yet.</div>'}
- <div class="row" style="margin-top:6px"><button class="btn sm" data-act="newvisitcard" data-id="${v.id}">Add idea from this visit</button><button class="btn sm" data-act="linkpick" data-id="${v.id}">Link content…</button></div></div>`;
+ <div class="row" style="margin-top:6px"><button class="btn sm" data-act="newvisitcard" data-id="${v.id}">Add idea from this visit</button><button class="btn sm" data-act="linkpick" data-id="${v.id}">Link content…</button></div></div></div>`;
 }
 /* CONTENT MIX */
 function stackHtml(m,h){return `<div class="stack" ${h?`style="height:${h}px"`:""}>${MIXCATS.map(([k,l,c])=>`<span style="width:${m[k]}%;background:${c}" title="${l} ${m[k]}%">${m[k]>=8?m[k]+"%":""}</span>`).join("")}</div>`}
@@ -951,7 +988,7 @@ function modalHtml(){
  links:`${c.links.map((l,i)=>`<div class="lk"><b>${esc(l.k)}</b><a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t||l.u)}</a><button class="x2" data-act="rmlink" data-v="${i}" aria-label="Remove link">${ICON.x}</button></div>`).join("")||'<div class="empty">No links yet. Add the Canva design, HubSpot email or Drive folder.</div>'}
   <form class="row" id="lf" style="margin-top:12px"><select name="k" aria-label="Link type">${LINKKINDS.map(k=>`<option>${k}</option>`).join("")}</select><input type="text" name="t" class="grow" placeholder="Label (optional)" aria-label="Label"><input type="url" name="u" class="grow" placeholder="https://" aria-label="URL" required><button class="btn ghost sm" type="submit">Add link</button></form>`,
  notes:`${c.notes.map(n=>`<div class="note"><small>${esc(n[0])}</small><div>${esc(n[1])}</div></div>`).join("")||'<div class="empty">No notes yet.</div>'}<form class="row" id="nf" style="margin-top:10px"><input type="text" id="nt" class="grow" placeholder="Add a note for the team" aria-label="Note"><button class="btn ghost sm" type="submit">Post note</button></form>`}[state.mtab];
- return `<div class="ov" id="ov"><div class="modal" role="dialog" aria-modal="true" aria-label="Card editor" tabindex="-1">
+ return `<div class="ov" id="ov"><div class="modal cardm" role="dialog" aria-modal="true" aria-label="Card editor" tabindex="-1">
  <div class="mh"><div class="head"><span class="tag" style="--c:${colr(c.camp)}"><i></i>${esc(c.camp||"No campaign")}</span><button class="x" data-act="close" aria-label="Close">${ICON.x}</button></div>
  <input class="title-in" type="text" data-f="title" value="${esc(c.title)}" placeholder="Name this idea" aria-label="Title">
  <div class="fields">
@@ -1125,6 +1162,10 @@ document.addEventListener("click",e=>{
  else if(a==="rmcls"){const vv=visits.find(x=>x.id===id);vv.cls=vv.cls.filter(x=>x!==+v);vv.shots.forEach(s=>{if(s.k===+v)s.k=null});render()}
  else if(a==="rmshot"){visits.find(x=>x.id===id).shots.splice(+v,1);render()}
  else if(a==="unlink"){const uc=byId(+id);releaseShots(uc.id,uc.visit);uc.visit="";render();toast("Removed from this visit")}
+ else if(a==="vtoggle"){const vv=visits.filter(x=>x.date===state.sel),cur=state.vopen[id]!==undefined?state.vopen[id]:vv.length===1;state.vopen[id]=!cur;render()}
+ else if(a==="vall"){visits.filter(x=>x.date===state.sel).forEach(x=>{state.vopen[x.id]=v==="1"});render()}
+ else if(a==="vgroup"){state.vgroup=v;render()}
+ else if(a==="addhere"){state.addClass[id]=+v;render();const fi=document.querySelector('form[data-form="shot"][data-id="'+id+'"] input[name="t"]');if(fi){fi.focus();fi.scrollIntoView({block:"center"})}}
  else if(a==="peek"){state.peek[id]=!state.peek[id];render()}
  else if(a==="linkpick"){state.pk={v:id,q:"",camp:"",unl:true,need:false};state.panel="linkpick";layer();const q=$("#pkq");if(q)q.focus()}
  else if(a==="pklink"){const lc=byId(+id),vid=state.pk&&state.pk.v;if(lc&&vid){if(lc.visit&&lc.visit!==vid)releaseShots(lc.id,lc.visit);lc.visit=vid;toast("Linked to this visit")}state.panel=null;layer();render()}
@@ -1157,6 +1198,7 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("change",e=>{
  const el=e.target;
+ if(el.name==="k"&&el.form&&el.form.dataset.form==="shot"&&!el.form.dataset.card){state.addClass[el.form.dataset.id]=+el.value||0;return}
  if(el.dataset.pk&&state.pk){const k=el.dataset.pk;state.pk[k]=el.type==="checkbox"?el.checked:el.value;const L=$("#pklist");if(L)L.innerHTML=pickRows();return}
  if(el.dataset.act==="shot"){visits.find(x=>x.id===el.dataset.id).shots[+el.dataset.v].d=el.checked;render();if(state.modal)layer();return}
  if(el.id==="fsite"){state.fsite=el.value;render();return}
@@ -1473,7 +1515,7 @@ function loadBoard(b,rev,lists){
  cards=(b.cards||[]).map(o=>C(o)).sort((x,y)=>{const nx=x.id>=1e9,ny=y.id>=1e9;return nx!==ny?(nx?-1:1):nx?y.id-x.id:x.id-y.id});
  PEOPLE.splice(0,PEOPLE.length,...((b.people&&b.people.length)?b.people:["Unassigned"]));
  Object.keys(pillarType).forEach(k=>delete pillarType[k]);Object.assign(pillarType,b.pillarType||{});pillars.forEach(p=>{if(!pillarType[p])pillarType[p]=/blog/i.test(p)?"blog":"social"});
- Object.keys(MIX).forEach(k=>delete MIX[k]);MIXKEYS.forEach(k=>MIX[k]=(b.mix&&b.mix[k])||{e:0,c:0,p:0,o:0,lock:[],camps:"",why:""});
+ Object.keys(MIX).forEach(k=>delete MIX[k]);MIXKEYS.forEach(k=>MIX[k]=(b.mix&&b.mix[k])||{e:0,c:0,p:0,o:0,lock:[],camps:"",why:""});if(!MIXKEYS.includes(state.mixKey))state.mixKey=MIXKEYS.find(k=>k>=state.mixKey)||MIXKEYS[MIXKEYS.length-1];
  Object.keys(META).forEach(k=>delete META[k]);Object.assign(META,b.meta||{});
  if(Array.isArray(b.personas)&&b.personas.length)PERSONAS=b.personas.filter(p=>Array.isArray(p)&&p[0]);
  TEXTS=b.texts||{};MEDIA_LIB=(b.links&&b.links.mediaLibrary)||"";
