@@ -130,11 +130,11 @@ function buildWorkbook(ctx, opts = {}) {
   const REAL_CAP = { cards: 2000, cardLinks: 3000, cardNotes: 3000, topics: 1000, months: 60, themes: 40, camps: 40, pillars: 40, personas: 40, people: 40, docs: 100, classes: 500, visits: 200, visitShots: 1000, settings: 50 };
   Object.keys(ctx.TB).forEach((k) => {
     const spec = ctx.TB[k], cap = caps[k] || REAL_CAP[k];
-    const extra = k === 'classes' && opts.classLog ? 2 : 0;
+    const extra = k === 'classes' && opts.classLog ? 2 : (k === 'visitShots' && opts.shotCard ? 1 : 0);
     const sh = wb.addSheet(spec.tab, cap + 1, spec.cols.length + extra + 1);
-    sh.setHeader(spec.cols.map((c) => c[0]).concat(extra ? ['SF Sync', 'SF Synced at'] : []));
+    sh.setHeader(spec.cols.map((c) => c[0]).concat(extra === 2 ? ['SF Sync', 'SF Synced at'] : extra === 1 ? ['Card ID'] : []));
     spec.cols.forEach((c, i) => sh.getRange(2, i + 1, cap, 1).setNumberFormat(ctx.TB_FORMATS[c[1]]));
-    if (extra) sh.getRange(2, spec.cols.length + 1, cap, 2).setNumberFormat('@');
+    if (extra) sh.getRange(2, spec.cols.length + 1, cap, extra).setNumberFormat(extra === 1 ? '0' : '@');
   });
   const lists = wb.addSheet('Lists', 60, 27);
   Object.keys(LISTS).forEach((h, i) => { lists._cell(1, i + 1, true).v = h; LISTS[h].forEach((v, r) => { lists._cell(r + 2, i + 1, true).v = v; }); });

@@ -349,3 +349,21 @@ test('even if a table column lost its text format, month keys, level codes and f
   assert.equal(tab(f.env, 'Cards', 17).find((x) => x[0] === '102')[16], '2026-11');
   assert.equal(tab(f.env, 'Cards', 2).find((x) => x[0] === '102')[1], '=SUM(1,1) is only a title');
 });
+
+test('visit shots: an item tied to a card is kept, mirrored when the optional "Card ID" column exists and skipped when it does not', () => {
+  const withCol = fresh({ shotCard: true });
+  const b = sampleBoard(); b.visits[0].shots = [{ t: 'Wide shot', k: 1, d: true, c: 101 }, { t: 'B-roll', k: null, d: false }];
+  assert.deepEqual(withCol.save(opsFor(b)).data.rejected, []); withCol.tick();
+  assert.deepEqual(tab(withCol.env, 'Visit shots', 8).map((r) => r.slice(0, 5).join('|') + '|' + r[7]), ['v1-S1|v1|Wide shot|1|Yes|101', 'v1-S2|v1|B-roll||No|']);
+  const noCol = fresh();
+  assert.deepEqual(noCol.save(opsFor(b)).data.rejected, []); noCol.tick();
+  assert.deepEqual(tab(noCol.env, 'Visit shots', 5).map((r) => r.join('|')), ['v1-S1|v1|Wide shot|1|Yes', 'v1-S2|v1|B-roll||No']);
+  const board = noCol.call('board').data.board;
+  assert.ok(JSON.stringify(board.visits).includes('"c":101'), 'the board store keeps the card id even without the column');
+});
+
+test('visit shots: a card id that is not a whole number is refused', () => {
+  const f = fresh(); const b = sampleBoard(); b.visits[0].shots = [{ t: 'Bad', k: null, d: false, c: 'abc' }];
+  const r = f.save(opsFor(b)).data;
+  assert.equal(r.rejected.length, 1); assert.match(r.rejected[0].message, /card id that is not a whole number/);
+});
