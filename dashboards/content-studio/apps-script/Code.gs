@@ -441,7 +441,7 @@ function st_validate_(c, id, v, old, X) {
     one('Who', 'People', v.who, D.owner, 'who');
     dateOk('Date', v.date);
     (v.cls || []).forEach(function (x) { if (!Number.isInteger(+x)) bad('Class IDs must be whole numbers.'); });
-    (v.shots || []).forEach(function (s) { if (s && s.k != null && s.k !== '' && !Number.isInteger(+s.k)) bad('A shot has a class id that is not a whole number.'); });
+    (v.shots || []).forEach(function (s) { if (s && s.k != null && s.k !== '' && !Number.isInteger(+s.k)) bad('A shot has a class id that is not a whole number.'); if (s && s.c != null && s.c !== '' && !Number.isInteger(+s.c)) bad('A shot has a card id that is not a whole number.'); });
     textGuard(v);
   } else if (c === 'classes') {
     if (v.day != null && v.day !== '' && !(Number.isInteger(+v.day) && +v.day >= 1 && +v.day <= 7)) bad('Day must be 1 (Monday) to 7 (Sunday).');

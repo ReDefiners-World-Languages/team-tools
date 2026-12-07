@@ -31,6 +31,7 @@ var TB = {
   visitShots: { tab: 'Visit shots', max: 10000, parent: 'Visit ID', cols: [['ID', 'text'], ['Visit ID', 'text'], ['Shot', 'text'], ['Class ID', 'int'], ['Done', 'text']] },
   settings: { tab: 'Settings', max: 200, cols: [['Key', 'text'], ['Value', 'long']] }
 };
+TB.visitShots.optional = [['Card ID', 'int']]; // optional column right after "Updated by": the card a footage item is for (blank = whole visit). Add the header by hand to mirror it.
 TB.classes.optional = [['SF Sync', 'text'], ['SF Synced at', 'text']]; // optional log columns right after "Updated by" (Salesforce sync result and time)
 Object.keys(TB).forEach(function (k) { TB[k].cols = TB[k].cols.concat(TB_STAMP); TB[k].key = TB[k].cols[0][0]; TB[k].name = k; });
 var TB_FORMATS = { int: '0', text: '@', long: '@', date: 'yyyy-mm-dd', time: 'hh:mm', pct: '0%', datetime: 'yyyy-mm-dd hh:mm:ss' };
@@ -204,7 +205,7 @@ var TB_FORWARD = {
     var out = { visits: [], visitShots: [] };
     out.visits.push(tb_with({ 'ID': tb_str_(id), 'Date': tb_str_(v.date), 'Site': tb_str_(v.site), 'Who': tb_str_(v.who), 'Class IDs': tb_join_(v.cls, 'Visit ' + id + ', Class IDs') }, rec));
     (v.shots || []).forEach(function (s, i) {
-      out.visitShots.push(tb_with({ 'ID': id + '-S' + (i + 1), 'Visit ID': tb_str_(id), 'Shot': tb_str_(s && s.t), 'Class ID': tb_int_(s && s.k), 'Done': s && s.d ? 'Yes' : 'No' }, rec));
+      out.visitShots.push(tb_with({ 'ID': id + '-S' + (i + 1), 'Visit ID': tb_str_(id), 'Shot': tb_str_(s && s.t), 'Class ID': tb_int_(s && s.k), 'Done': s && s.d ? 'Yes' : 'No', 'Card ID': tb_int_(s && s.c) }, rec));
     });
     return out;
   }
@@ -288,7 +289,7 @@ function tb_reverse_(tables, ctx) {
   rows('visits').forEach(function (r) {
     var id = r['ID'];
     board.visits.push({ id: id, date: r['Date'], site: r['Site'], who: r['Who'], cls: tb_split_(r['Class IDs']).map(Number).filter(isFinite),
-      shots: (shots[String(id)] || []).map(function (s) { return { t: s['Shot'], k: s['Class ID'] === '' ? null : s['Class ID'], d: s['Done'] === 'Yes' }; }) });
+      shots: (shots[String(id)] || []).map(function (s) { var o = { t: s['Shot'], k: s['Class ID'] === '' ? null : s['Class ID'], d: s['Done'] === 'Yes' }; if (s['Card ID'] !== undefined && s['Card ID'] !== '') o.c = s['Card ID']; return o; }) });
   });
   rows('months').forEach(function (r) {
     var m = r['Month'], p = function (v) { return v === '' ? 0 : v; };
