@@ -1,0 +1,886 @@
+<!-- Copyright (c) 2026 Lucas Blanco / ReDefiners World Languages. All rights reserved. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>ReDefiners | Contracted Services Funnel Briefing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+<style>
+  /* ReDefiners brand: Navy #00303F, Orange #FF7400 (fill only, navy text on it), Ocean Mist #DFF0EE, Ice White #FAFCFF.
+     Montserrat for headings and controls, PT Serif for reading text. Spacing scale: 4 8 12 16 24 32 48 64. */
+  :root{
+    --navy:#00303F; --navy-2:#0B4557; --orange:#FF7400; --orange-d:#E66800;
+    --ice:#FAFCFF; --mist:#DFF0EE; --white:#FFFFFF;
+    --line:#C5D6D6; --field:#5A7882; --muted:#3B5660;
+    --tint:#FFF1E4; --green:#1C7A55; --maroon:#8A3324;
+    --r-s:6px; --r-m:8px; --r-l:12px; --r-xl:16px;
+    --sans:'Montserrat',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+    --serif:'PT Serif',Georgia,'Times New Roman',serif;
+    --navw:17rem;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  *{margin:0;padding:0}
+  html{font-size:100%;scroll-behavior:smooth;scroll-padding-top:1.5rem;-webkit-text-size-adjust:100%}
+  @media (min-width:1700px){ html{font-size:112.5%} }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{background:var(--ice);color:var(--navy);font-family:var(--serif);font-size:1.1875rem;line-height:1.6;text-rendering:optimizeLegibility}
+  ::selection{background:#FFC100;color:var(--navy)}
+  a{color:var(--navy);text-underline-offset:.2em;text-decoration-thickness:.08em}
+  a:hover{color:var(--navy-2)}
+  :focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:2px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .skip{position:absolute;left:1rem;top:-4rem;background:var(--orange);color:var(--navy);font:700 1rem var(--sans);padding:.75rem 1rem;border-radius:var(--r-m);z-index:20}
+  .skip:focus{top:1rem}
+
+  .layout{display:grid;grid-template-columns:var(--navw) minmax(0,1fr);min-height:100vh}
+
+  /* ---------- Side menu ---------- */
+  nav.side{background:var(--navy);color:#fff;position:sticky;top:0;height:100vh;overflow-y:auto;padding:2rem 1rem 1.5rem;display:flex;flex-direction:column}
+  nav.side :focus-visible{outline-color:var(--orange)}
+  .brand{font:800 1.0625rem/1.25 var(--sans);padding:0 .75rem}
+  .brand small{display:block;font-weight:500;font-size:.8125rem;color:#BFD6DB;margin-top:.25rem;line-height:1.35}
+  nav.side ul{list-style:none;margin-top:1.5rem}
+  nav.side .grp{font:700 .75rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#A9C6CD;padding:1.5rem .75rem .5rem}
+  nav.side .grp:first-child{padding-top:0}
+  nav.side li a{display:flex;justify-content:space-between;align-items:center;gap:.5rem;color:#E3EEF0;text-decoration:none;font:600 .9375rem/1.3 var(--sans);padding:.625rem .75rem;border-radius:var(--r-m)}
+  nav.side li a:hover{background:rgba(255,255,255,.1);color:#fff}
+  nav.side li a.active{background:var(--orange);color:var(--navy);font-weight:800}
+  nav.side .count{font:700 .8125rem var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap;color:#BFD6DB}
+  nav.side a.active .count{color:var(--navy)}
+  nav.side .count.full{color:#fff}
+  nav.side a.active .count.full{color:var(--navy)}
+  .side-foot{margin-top:auto;padding:1.5rem .75rem 0}
+  .side-foot .btn{width:100%}
+
+  /* ---------- Buttons ---------- */
+  .btn{font:700 .9375rem/1.2 var(--sans);border-radius:var(--r-m);padding:.8125rem 1.25rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;border:2px solid transparent;min-height:2.75rem}
+  .btn.primary{background:var(--orange);color:var(--navy);border-color:var(--orange)}
+  .btn.primary:hover{background:var(--orange-d);border-color:var(--orange-d);color:var(--navy)}
+  .btn.ghost{background:var(--white);color:var(--navy);border-color:var(--navy)}
+  .btn.ghost:hover{background:var(--mist);color:var(--navy)}
+  .btn.text{background:transparent;color:#fff;border-color:transparent;text-decoration:underline;text-underline-offset:.25em}
+  .btn.text:hover{background:rgba(255,255,255,.1);color:#fff}
+
+  /* ---------- Page ---------- */
+  main{min-width:0;padding:3rem 3rem 5rem;max-width:76rem;width:100%;margin:0 auto}
+  header.hero{padding-bottom:.5rem}
+  h1,h2,h3,h4{font-family:var(--sans);color:var(--navy);text-wrap:balance}
+  h1{font-weight:800;font-size:clamp(2.25rem,3.3vw,3.25rem);line-height:1.1;letter-spacing:-.02em;max-width:26ch}
+  .sub{font:600 1.375rem/1.35 var(--sans);color:var(--navy);margin-top:1rem}
+  .meta{display:flex;flex-wrap:wrap;gap:.25rem 0;margin-top:.75rem;font:500 .9375rem/1.5 var(--sans);color:var(--muted)}
+  .meta span+span::before{content:"|";margin:0 .75rem;color:var(--field)}
+  .lead{font-size:1.3125rem;line-height:1.55;max-width:42rem;margin-top:2rem;text-wrap:pretty}
+
+  /* Three decision tiles */
+  .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:2rem;list-style:none}
+  .tile{background:var(--navy);color:#fff;border-radius:var(--r-xl);padding:1.5rem 1.5rem 1.5rem;position:relative;display:flex;flex-direction:column;gap:.5rem}
+  .tile:hover{background:var(--navy-2)}
+  .tile:focus-within{outline:3px solid var(--navy);outline-offset:3px}
+  .tile .num{font:700 .875rem/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#CFE0E4;display:flex;align-items:baseline;gap:.5rem}
+  .tile .num b{font:800 3.25rem/.9 var(--sans);color:var(--orange);letter-spacing:0}
+  .tile p{margin:0;max-width:none}
+  .tile .tt{font:800 1.3125rem/1.25 var(--sans);margin-top:.5rem;text-wrap:balance}
+  .tile .td{font-size:1.0625rem;line-height:1.5;color:#E3EEF0;flex:1}
+  .tile a{font:700 .9375rem var(--sans);color:#fff;text-decoration:underline;text-underline-offset:.25em;margin-top:.5rem;align-self:flex-start}
+  .tile a::after{content:"";position:absolute;inset:0;border-radius:var(--r-xl)}
+  .tile a:focus-visible{outline:none}
+
+  /* Sections */
+  section{margin-top:4rem}
+  section>h2,.dhead h2{font-weight:800;font-size:clamp(1.75rem,2.4vw,2.25rem);line-height:1.15;letter-spacing:-.015em}
+  section>h2{margin-bottom:1.5rem}
+  h3{font-weight:700;font-size:1.4375rem;line-height:1.25;margin:2.5rem 0 .75rem}
+  h4{font-weight:700;font-size:1.1875rem;line-height:1.3}
+  p{margin:.75rem 0;max-width:46rem;text-wrap:pretty}
+  p.wide{max-width:none}
+  ul.plain{margin:.75rem 0 .75rem 1.25rem;max-width:46rem}
+  ul.plain li{margin:.5rem 0;padding-left:.25rem}
+  ul.plain li::marker{color:var(--navy)}
+
+  .card{background:var(--white);border:1px solid var(--line);border-radius:var(--r-l);padding:1.5rem}
+  .card p:first-child{margin-top:0}
+  .card p:last-child{margin-bottom:0}
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+  .stack>*+*{margin-top:1rem}
+
+  /* Warning: the one solid orange block on the page */
+  .warn{background:var(--orange);color:var(--navy);border-radius:var(--r-l);padding:1.5rem 1.75rem;margin:0 0 1.5rem;font:600 1.125rem/1.5 var(--sans)}
+  .warn strong{display:block;font-weight:800;font-size:1.5rem;line-height:1.2;margin-bottom:.5rem}
+  .warn .em{font-weight:800;text-decoration:underline;text-decoration-thickness:.12em;text-underline-offset:.2em}
+
+  /* Lucas's notes */
+  .note{background:var(--tint);border-radius:var(--r-m);padding:.75rem 1rem;margin:.75rem 0 .25rem;font-style:italic;font-size:1.0625rem;line-height:1.5;max-width:42rem;color:var(--navy)}
+  .note b{display:block;font:700 .75rem/1 var(--sans);font-style:normal;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.375rem}
+
+  /* Links */
+  ul.links{list-style:none}
+  ul.links li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:center;padding:1rem 1.5rem;border-top:1px solid var(--line)}
+  ul.links li:first-child{border-top:0}
+  .links-card{padding:.25rem 0}
+  .links .lab strong{display:block;font:700 1.0625rem/1.3 var(--sans)}
+  .links .url{display:block;font:500 .9375rem/1.4 var(--sans);color:var(--muted);overflow-wrap:anywhere;margin-top:.125rem}
+  .links .lookonly{display:inline-block;font:800 .8125rem/1 var(--sans);letter-spacing:.04em;background:var(--orange);color:var(--navy);padding:.3125rem .625rem;border-radius:var(--r-s);margin-top:.5rem}
+  .links .lookonly::first-letter{text-transform:uppercase}
+
+  /* Miro boards */
+  .boards .card{display:flex;flex-direction:column}
+  .tag{font:800 .8125rem/1 var(--sans);letter-spacing:.06em;color:#fff;background:var(--navy);border-radius:var(--r-s);padding:.375rem .625rem;align-self:flex-start;margin-bottom:.75rem}
+  .boards h3{margin:0 0 .5rem;font-size:1.25rem}
+  .boards ul.plain{margin-left:1.125rem;font-size:1.0625rem}
+
+  /* BANT: one table-like panel, four equal rows */
+  .bant{padding:0;overflow:hidden}
+  .brow{display:grid;grid-template-columns:3.5rem 8rem minmax(0,1fr);gap:0 1.5rem;padding:1.5rem;border-top:1px solid var(--line);align-items:start}
+  .brow:first-child{border-top:0}
+  .bletter{width:3.5rem;height:3.5rem;border-radius:var(--r-m);background:var(--navy);color:#fff;font:800 1.75rem/1 var(--sans);display:grid;place-items:center}
+  .brow h4{font-size:1.25rem;line-height:3.5rem}
+  .fields{display:block}
+  .f{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:.25rem 1.5rem;padding:.75rem 0;border-top:1px solid var(--line)}
+  .f:first-child{border-top:0;padding-top:.5rem}
+  .f:last-child{padding-bottom:.25rem}
+  .f dt{font:700 1rem/1.4 var(--sans)}
+  .f dd{font-size:1.0625rem;line-height:1.5;color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0}
+  .chip{background:var(--mist);color:var(--navy);border-radius:var(--r-s);padding:.3125rem .75rem;font:600 .9375rem/1.3 var(--sans)}
+  .chip.o{background:var(--tint)}
+  .card h4+p{margin-top:.5rem}
+  .mini h4{margin-bottom:.5rem}
+
+  /* Stages: six equal cells in one container, numbers carry the order */
+  .stages-wrap{container-type:inline-size;margin:1rem 0 0}
+  ol.stages{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden}
+  .stage{background:var(--white);padding:1.25rem 1rem 1.25rem;border-top:6px solid var(--navy);display:flex;flex-direction:column;gap:.25rem}
+  .stage.won{border-top-color:var(--green)}
+  .stage.lost{border-top-color:var(--maroon)}
+  .stage .n{font:800 1.75rem/1 var(--sans);font-variant-numeric:tabular-nums}
+  .stage.won .n{color:var(--green)}
+  .stage.lost .n{color:var(--maroon)}
+  .stage .t{font:800 1.0625rem/1.25 var(--sans);margin-top:.5rem}
+  .stage .d{font-size:.9375rem;line-height:1.45;color:var(--muted);margin-top:.25rem}
+  @container (max-width:60rem){ ol.stages{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  @container (max-width:32rem){ ol.stages{grid-template-columns:minmax(0,1fr)} }
+
+
+  /* ---------- Visuals (illustrations, no real data) ---------- */
+  .viz{background:var(--white);border:1px solid var(--line);border-radius:var(--r-l);padding:1.5rem;margin:1.5rem 0}
+  .viz figcaption,.viz .vcap{font:500 .9375rem/1.45 var(--sans);color:var(--muted);margin-top:1rem}
+  .viz figcaption b,.viz .vcap b{display:block;font-weight:800;font-size:1.0625rem;color:var(--navy);margin-bottom:.125rem}
+  .ill{display:block;width:fit-content;font:700 .75rem/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;background:var(--mist);color:var(--navy);border-radius:var(--r-s);padding:.375rem .625rem;margin-bottom:1rem}
+  .swipe{display:none}
+  .svgwrap{overflow-x:auto}
+  .svgwrap svg{display:block;width:100%;min-width:44rem;height:auto}
+  .fp text{font-family:var(--sans);fill:#00303F;text-anchor:middle}
+  .fp .t{font-weight:800;font-size:17px}
+  .fp .s{font-weight:500;font-size:14px;fill:#3B5660}
+  .fp .lbl{font-weight:700;font-size:15px;text-anchor:start}
+  .fp .lbl.mid{text-anchor:middle}
+  .fp rect.n{fill:#fff;stroke:#00303F;stroke-width:2}
+  .fp rect.br{fill:#FFF1E4;stroke:#00303F;stroke-width:2;stroke-dasharray:7 5}
+  .fp .ar{stroke:#00303F;stroke-width:2.5;fill:none}
+
+  /* Account page mock-ups */
+  .mocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.5rem 0}
+  .mocks .viz{margin:0;display:flex;flex-direction:column}
+  .mocks .viz>div[role=img]{flex:1;display:flex;flex-direction:column}
+  .acct{border:1px solid var(--field);border-radius:var(--r-m);overflow:hidden;background:#fff;font-family:var(--sans);display:flex;flex-direction:column;flex:1}
+  .acct-h{background:var(--navy);color:#fff;padding:.625rem 1rem;display:flex;justify-content:space-between;font-weight:700;font-size:.9375rem}
+  .acct-r{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:.5rem 1rem;padding:.75rem 1rem;border-bottom:1px solid var(--line);align-items:center;font-size:.9375rem}
+  .acct-r .k{color:var(--muted);font-weight:600}
+  .acct-r .v{display:flex;flex-wrap:wrap;gap:.375rem;align-items:center;font-weight:700}
+  .pill{background:var(--mist);border-radius:var(--r-s);padding:.25rem .625rem;font-weight:600}
+  .cbx{display:inline-block;width:1.25rem;height:1.25rem;border:2px solid var(--field);border-radius:4px;background:#fff;vertical-align:middle;margin-right:.375rem}
+  .cbx.on{background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12' viewBox='0 0 16 12'%3E%3Cpath d='M2 6.5l4 4 8-9' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center;border-color:var(--navy)}
+  .bantbox{margin:1rem;border:2px solid var(--navy);border-radius:var(--r-m);overflow:hidden;flex:1}
+  .bantbox .bh{background:var(--mist);font-weight:800;padding:.5rem .875rem;font-size:.9375rem;border-bottom:2px solid var(--navy)}
+  .bantbox .br{display:grid;grid-template-columns:10rem minmax(0,1fr);gap:.5rem 1rem;align-items:center;padding:.5rem .875rem;font-size:.875rem;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line)}
+  .bantbox .br:last-child{border-bottom:0}
+  .bar{display:block;height:.625rem;border-radius:99px;background:var(--line)}
+  .hidden-box{margin:1rem;border:2px dashed var(--field);border-radius:var(--r-m);flex:1;display:grid;place-items:center;text-align:center;padding:1rem;color:var(--muted);font-weight:700;font-size:.9375rem;min-height:9rem}
+
+  /* Type of Partner -> Is Contract Partner */
+  .rule{display:grid;gap:1rem}
+  .rrow{display:grid;grid-template-columns:minmax(0,1.3fr) 2rem minmax(0,1fr) 2rem minmax(0,1fr);gap:.5rem;align-items:center;font-family:var(--sans)}
+  .rbox{border:1px solid var(--field);border-radius:var(--r-m);padding:.75rem 1rem;background:#fff;font-size:.9375rem;height:100%}
+  .rbox .k{display:block;color:var(--muted);font-weight:600;font-size:.8125rem;margin-bottom:.375rem}
+  .rbox .v{display:flex;flex-wrap:wrap;gap:.375rem;font-weight:700;align-items:center}
+  .rbox.out{background:var(--mist);border-color:var(--navy)}
+  .rbox.out.off{background:#fff;border-style:dashed;color:var(--muted)}
+  .rarrow{height:2px;background:var(--navy);position:relative}
+  .rarrow::after{content:"";position:absolute;right:-1px;top:-5px;border-left:9px solid var(--navy);border-top:6px solid transparent;border-bottom:6px solid transparent}
+  @media (max-width:760px){
+    .mocks{grid-template-columns:1fr}
+    .swipe{display:inline}
+    .rrow{grid-template-columns:1fr}
+    .rarrow{width:2px;height:1.5rem;margin-left:1.5rem}
+    .rarrow::after{right:auto;left:-5px;top:auto;bottom:-1px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:9px solid var(--navy);border-bottom:0}
+    .acct-r,.bantbox .br{grid-template-columns:1fr}
+  }
+  /* small chevrons between stage cells (wide layout only) */
+  .stage{position:relative}
+  @container (min-width:60rem){
+    .stage:not(:last-child)::after{content:"";position:absolute;right:.875rem;top:1.375rem;width:.75rem;height:.75rem;border-top:3px solid var(--navy);border-right:3px solid var(--navy);transform:rotate(45deg)}
+    .stage:nth-child(4)::after{border-color:var(--navy)}
+  }
+
+  /* ---------- Decision zones ---------- */
+  .decision{background:var(--mist);border-radius:var(--r-xl);padding:2.5rem}
+  .dhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem 2rem;margin-bottom:1.5rem}
+  .dhead h2{margin:0;max-width:34rem}
+  .dn{display:block;width:fit-content;background:var(--orange);color:var(--navy);font:800 .9375rem/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:.5rem .875rem;border-radius:var(--r-m);margin-bottom:.875rem}
+  .tally{font:700 1rem/1.2 var(--sans);color:var(--navy);background:var(--white);border:1px solid var(--line);border-radius:var(--r-m);padding:.625rem 1rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .dt{display:block}
+  .dt::first-letter{text-transform:uppercase}
+  .decision>.card+.card{margin-top:1rem}
+  .grid3+p{margin-top:1.5rem}
+  .decision h3{margin-top:2rem}
+  .decision>p:first-of-type{margin-top:0}
+
+  /* Decision rows: label left, answer right, one container */
+  .drows{padding:.5rem 1.5rem}
+  .drow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:.5rem 2rem;align-items:center;padding:1rem 0;border-top:1px solid var(--line)}
+  .drow:first-child{border-top:0}
+  .dtext{font:700 1.0625rem/1.35 var(--sans)}
+  select{width:100%;min-height:3rem;font:600 1.0625rem/1.3 var(--sans);color:var(--navy);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10' viewBox='0 0 16 10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%2300303F' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 1rem center;appearance:none;-webkit-appearance:none;border:2px solid var(--field);border-radius:var(--r-m);padding:.625rem 2.75rem .625rem 1rem;cursor:pointer}
+  select:hover{border-color:var(--navy)}
+  .drow.set select{background-color:var(--mist);border-color:var(--navy)}
+  .drow:not(.set) select{color:var(--muted);font-weight:500}
+
+  .qlist{list-style:none;padding:.25rem 1.5rem}
+  .qlist li{display:grid;grid-template-columns:1.75rem minmax(0,1fr);gap:1rem;align-items:start;padding:1rem 0;border-top:1px solid var(--line)}
+  .qlist li:first-child{border-top:0}
+  .qlist .q{font-size:1.125rem;line-height:1.55}
+  .qlist .q label{cursor:pointer;display:block}
+  .qlist li.done .q label{text-decoration:line-through;text-decoration-color:var(--field);text-decoration-thickness:1px}
+  input[type=checkbox]{appearance:none;-webkit-appearance:none;width:1.75rem;height:1.75rem;margin-top:.0625rem;border:2px solid var(--field);border-radius:var(--r-s);background:#fff;cursor:pointer;display:grid;place-items:center}
+  input[type=checkbox]:hover{border-color:var(--navy)}
+  input[type=checkbox]:checked{background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12' viewBox='0 0 16 12'%3E%3Cpath d='M2 6.5l4 4 8-9' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center;border-color:var(--navy)}
+
+  /* Fields and notes */
+  .field{display:block}
+  .field>label{display:block;font:700 1.0625rem/1.3 var(--sans)}
+  .field .hint{display:block;font:500 .9375rem/1.4 var(--sans);color:var(--muted);margin:.25rem 0 .5rem}
+  textarea{display:block;width:100%;min-height:9rem;font:400 1.125rem/1.6 var(--serif);color:var(--navy);background:#fff;border:2px solid var(--field);border-radius:var(--r-m);padding:1rem;resize:vertical;caret-color:var(--navy)}
+  textarea::placeholder{color:#5A7882}
+  textarea:hover{border-color:var(--navy)}
+  textarea:focus-visible{outline:3px solid var(--navy);outline-offset:2px;border-color:var(--navy)}
+  .notebox{padding:1.5rem}
+  .decision .notebox{margin-top:1rem}
+  .field>label+textarea{margin-top:.5rem}
+  .big{min-height:12rem}
+
+  .exportpanel{background:var(--navy);color:#fff;border-radius:var(--r-xl);padding:2rem;margin-top:2rem;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem 2rem;align-items:center}
+  .exportpanel :focus-visible{outline-color:var(--orange)}
+  .exportpanel h3{color:#fff;margin:0 0 .5rem}
+  .exportpanel p{color:#E3EEF0;font-size:1.0625rem;margin:0;max-width:34rem}
+  .toolbar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:flex-end}
+  .exportpanel .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+  .exportpanel .btn.ghost:hover{background:#fff;color:var(--navy)}
+  .savednote{grid-column:1/-1;font:500 .9375rem var(--sans);color:#CFE0E4}
+
+  footer{margin-top:4rem;font:500 .9375rem/1.5 var(--sans);color:var(--muted);border-top:1px solid var(--line);padding-top:1.5rem}
+  footer span+span::before{content:"|";margin:0 .625rem;color:var(--field)}
+  .toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;font:600 1rem var(--sans);padding:.875rem 1.5rem;border-radius:var(--r-m);opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+  .toast.show{opacity:1}
+
+  /* ---------- Narrower screens ---------- */
+  @media (max-width:1180px){
+    .tiles{grid-template-columns:1fr}
+    .tile{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:.5rem 1.5rem}
+    .grid3{grid-template-columns:1fr}
+    .brow{grid-template-columns:3.5rem minmax(0,1fr);}
+    .brow h4{line-height:3.5rem}
+    .brow .fields{grid-column:1/-1;margin-top:.5rem}
+    .f{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:1100px){
+    .layout{display:block}
+    nav.side{position:sticky;top:0;z-index:15;height:auto;flex-direction:row;align-items:center;gap:1rem;padding:.625rem 1rem;overflow-x:auto;overflow-y:hidden}
+    .brand{display:none}
+    nav.side ul{display:flex;gap:.25rem;margin:0}
+    nav.side li{flex-shrink:0}
+    nav.side .grp{display:none}
+    nav.side li a{white-space:nowrap}
+    .side-foot{margin:0;padding:0;margin-left:auto;flex-shrink:0}
+    .side-foot .btn{width:auto;padding:.625rem 1rem}
+    main{padding:2rem 1.5rem 4rem}
+    html{scroll-padding-top:5rem}
+    .decision{padding:1.5rem}
+    .exportpanel{grid-template-columns:1fr}
+    .toolbar{justify-content:flex-start}
+  }
+  @media (max-width:760px){
+    body{font-size:1.0625rem}
+    .meta{flex-direction:column}
+    .meta span+span::before{display:none}
+    footer span{display:block}
+    footer span+span::before{display:none}
+    .sub{font-size:1.125rem}
+    .grid2{grid-template-columns:1fr}
+    .drow{grid-template-columns:1fr}
+    ul.links li{grid-template-columns:1fr}
+    ul.links li .btn{justify-self:start}
+    .decision{padding:1rem;border-radius:var(--r-l)}
+    .drows,.qlist,.notebox{padding-left:1rem;padding-right:1rem}
+    .warn{padding:1.25rem}
+    .tile{flex-direction:column}
+    .brow{padding:1rem;gap:0 1rem}
+  }
+
+  /* ---------- Print ---------- */
+  @media print{
+    nav.side,.toolbar,.exportpanel,.toast,.skip,.tally{display:none}
+    .layout{display:block}
+    body{background:#fff;font-size:11pt}
+    main{padding:0;max-width:none}
+    .decision{background:#fff;border:1px solid #999;padding:1rem}
+    .tile{background:#fff;color:#000;border:1px solid #000}
+    .tile .num,.tile .td,.tile a{color:#000}
+    .tile .num b{color:#000}
+    .warn{background:#fff;border:3px solid #000}
+    .card,.drow,.qlist li,.stage,.brow,.tile,.note,.viz{break-inside:avoid}
+    textarea{border:1px solid #666;min-height:6rem}
+    section{margin-top:2rem}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+<div class="layout">
+  <nav class="side" aria-label="Sections">
+    <div class="brand">ReDefiners World Languages<small>Contracted Services funnel briefing</small></div>
+    <ul id="navlist">
+      <li class="grp" aria-hidden="true">Briefing</li>
+      <li><a href="#top">Overview</a></li>
+      <li><a href="#links">Links</a></li>
+      <li><a href="#miro">Miro changes</a></li>
+      <li><a href="#salesforce">Salesforce build</a></li>
+      <li><a href="#notconnected">Not connected yet</a></li>
+      <li class="grp" aria-hidden="true">Decisions</li>
+      <li><a href="#d1"><span>Decision 1: Opportunity</span><span class="count" data-navtally="d1"></span></a></li>
+      <li><a href="#d2"><span>Decision 2: Flowchart</span><span class="count" data-navtally="d2"></span></a></li>
+      <li><a href="#d3"><span>Decision 3: Anything else</span><span class="count" data-navtally="d3"></span></a></li>
+      <li class="grp" aria-hidden="true">Wrap up</li>
+      <li><a href="#notes">Notes and questions</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+    <div class="side-foot"><button class="btn primary exportbtn" id="navExport" type="button">Download my notes</button></div>
+  </nav>
+
+  <main id="top">
+    <header class="hero">
+      <h1>Contracted Services Sales Funnel: Status and Decisions</h1>
+      <p class="sub">Briefing for the meeting with Jameson, December 10, 2026</p>
+      <p class="meta wide"><span>ReDefiners World Languages</span><span>Marketing &amp; Communications</span><span>Prepared by Lucas Blanco, Marketing Director</span><span>December 2026</span></p>
+    </header>
+
+    <p class="lead">Chantelle, this is everything you need for tomorrow's meeting with Jameson. It explains what has been built in Miro and Salesforce, what is not connected yet, and the three things I need back from you. Use the decision dropdowns and note boxes further down during the meeting, then download your notes as a text file.</p>
+
+    <ul class="tiles">
+      <li class="tile">
+        <div class="num"><b>1</b> Decision</div>
+        <p class="tt">Structure of the Opportunity</p>
+        <p class="td">Record type, when it is created, owner and the stage list.</p>
+        <a href="#d1">Go to section</a>
+      </li>
+      <li class="tile">
+        <div class="num"><b>2</b> Decision</div>
+        <p class="tt">Does the flowchart stand?</p>
+        <p class="td">Nine "what if this does not happen" points to check before any automation is built on it.</p>
+        <a href="#d2">Go to section</a>
+      </li>
+      <li class="tile">
+        <div class="num"><b>3</b> Decision</div>
+        <p class="tt">Anything else needed?</p>
+        <p class="td">Pilot caller, access, the two existing Contract Partner accounts and sign-off.</p>
+        <a href="#d3">Go to section</a>
+      </li>
+    </ul>
+
+    <!-- LINKS -->
+    <section id="links">
+      <h2>Links</h2>
+      <div class="warn" role="note"><strong>Please read before testing.</strong> The Jotform is not connected to Salesforce or HubSpot yet. You can submit the form to see how it works, but <span class="em">do not book a time on the meeting scheduler</span>, because it would book a real meeting in HubSpot.</div>
+      <div class="card links-card">
+        <ul class="links">
+          <li><div class="lab"><strong>Miro funnel boards (viewer access)</strong><span class="url">miro.com/app/board/uXjVEH8grns=/</span></div><a class="btn ghost" href="https://miro.com/app/board/uXjVEH8grns=/" target="_blank" rel="noopener">Open<span class="sr"> Miro funnel boards</span></a></li>
+          <li><div class="lab"><strong>Contracted Services form (Jotform)</strong><span class="url">form.jotform.com/ReDefiners/contracted-services</span></div><a class="btn ghost" href="https://form.jotform.com/ReDefiners/contracted-services" target="_blank" rel="noopener">Open<span class="sr"> Contracted Services form</span></a></li>
+          <li><div class="lab"><strong>Meeting scheduler the form opens on submission</strong><span class="url">redefinerswl.org/meetings/outreach47</span><span class="lookonly">look only, do not book</span></div><a class="btn ghost" href="https://redefinerswl.org/meetings/outreach47" target="_blank" rel="noopener">Open<span class="sr"> meeting scheduler (look only, do not book)</span></a></li>
+          <li><div class="lab"><strong>Contracted Services list view, all accounts (Salesforce)</strong><span class="url">Salesforce sign-in required</span></div><a class="btn ghost" href="https://redefinerswl.lightning.force.com/lightning/o/Account/list?filterName=Contracted_Services_Accounts" target="_blank" rel="noopener">Open<span class="sr"> Contracted Services list view</span></a></li>
+          <li><div class="lab"><strong>Test account that shows the B.A.N.T. section (Salesforce)</strong><span class="url">Salesforce sign-in required</span></div><a class="btn ghost" href="https://redefinerswl.lightning.force.com/lightning/r/Account/001jd00000CVjQ9AAL/view" target="_blank" rel="noopener">Open<span class="sr"> test account</span></a></li>
+          <li><div class="lab"><strong>Contracted Services Proposal Template (Canva)</strong><span class="url">canva.com/brand/brand-templates/EAG0xk_wWQ8</span></div><a class="btn ghost" href="https://www.canva.com/brand/brand-templates/EAG0xk_wWQ8" target="_blank" rel="noopener">Open<span class="sr"> Proposal Template</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- MIRO -->
+    <section id="miro" class="boards">
+      <h2>What changed in the Miro boards</h2>
+      <p>The original boards were not touched. Each changed board has a copy directly below it, marked <b>B</b>, so you can compare before and after. Items in blue on the B boards are new or changed. You have viewer access, so you can look and comment but not edit.</p>
+
+      <figure class="viz">
+        <span class="ill">Illustration of the funnel path</span>
+        <div class="svgwrap" role="region" aria-label="Funnel path diagram, scrolls sideways on small screens" tabindex="0">
+        <svg class="fp" viewBox="0 24 1000 276" role="img" aria-labelledby="fp-t fp-d">
+          <title id="fp-t">The funnel path</title>
+          <desc id="fp-d">Form, then immediate call. If the lead answers and can talk now, the discovery call with BANT follows. If the lead cannot talk now, the lead gets the HubSpot meeting link for a 30-minute Discovery Call, which leads to the discovery call with BANT. After the discovery call come Qualified (SQL), Opportunity and Contract.</desc>
+          <defs><marker id="fp-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#00303F"/></marker></defs>
+          <rect class="n" x="0" y="50" width="140" height="110" rx="10"/>
+          <text class="t" x="70" y="96">Form</text><text class="s" x="70" y="120">Jotform</text>
+          <rect class="n" x="172" y="50" width="140" height="110" rx="10"/>
+          <text class="t" x="242" y="78">Immediate</text><text class="t" x="242" y="98">call</text><text class="s" x="242" y="124">Lead answers and</text><text class="s" x="242" y="142">can talk now?</text>
+          <rect class="n" x="344" y="50" width="140" height="110" rx="10"/>
+          <text class="t" x="414" y="88">Discovery</text><text class="t" x="414" y="108">call</text><text class="s" x="414" y="134">with BANT</text>
+          <rect class="n" x="516" y="50" width="140" height="110" rx="10"/>
+          <text class="t" x="586" y="88">Qualified</text><text class="t" x="586" y="108">(SQL)</text><text class="s" x="586" y="132">Discovery</text><text class="s" x="586" y="150">Outcome</text>
+          <rect class="n" x="688" y="50" width="140" height="110" rx="10"/>
+          <text class="t" x="758" y="96">Opportunity</text><text class="s" x="758" y="120">Proposed</text>
+          <rect class="n" x="860" y="50" width="140" height="110" rx="10"/>
+          <text class="t" x="930" y="96">Contract</text><text class="s" x="930" y="120">Contract record</text>
+          <line class="ar" x1="144" y1="105" x2="168" y2="105" marker-end="url(#fp-ah)"/>
+          <line class="ar" x1="316" y1="105" x2="340" y2="105" marker-end="url(#fp-ah)"/>
+          <line class="ar" x1="488" y1="105" x2="512" y2="105" marker-end="url(#fp-ah)"/>
+          <line class="ar" x1="660" y1="105" x2="684" y2="105" marker-end="url(#fp-ah)"/>
+          <line class="ar" x1="832" y1="105" x2="856" y2="105" marker-end="url(#fp-ah)"/>
+          <text class="lbl mid" x="328" y="38">Can talk now</text>
+          <path class="ar" d="M242 164 V250 H310" marker-end="url(#fp-ah)"/>
+          <text class="lbl" x="254" y="204">Cannot talk now</text>
+          <rect class="br" x="314" y="215" width="200" height="70" rx="10"/>
+          <text class="t" x="414" y="244" style="font-size:16px">HubSpot meeting link</text><text class="s" x="414" y="266">30-minute Discovery Call</text>
+          <path class="ar" d="M414 213 V164" marker-end="url(#fp-ah)"/>
+        </svg>
+        </div>
+        <figcaption><b>The funnel path</b>Read left to right. The dashed box is the branch for a lead who cannot talk now.<span class="swipe"> Swipe sideways to see the whole path.</span></figcaption>
+      </figure>
+      <div class="grid3" style="margin-top:1.5rem">
+        <div class="card"><span class="tag">BOARD 1 B</span><h3>Lead capture and booking</h3>
+          <ul class="plain">
+            <li>New [Caller] immediate phone call after the form is submitted.</li>
+            <li>New decision point: "Lead answers and can talk now?"</li>
+            <li>HubSpot Meetings page link for a 30-minute Discovery Call when the lead cannot talk now.</li>
+            <li>Notes on the Contracted Services list view and on sending the link through the shared outreach user.</li>
+          </ul></div>
+        <div class="card"><span class="tag">BOARD 3 B</span><h3>Discovery call</h3>
+          <ul class="plain">
+            <li>A second entry point for leads who answered the immediate call.</li>
+            <li>The BANT script for the caller (from Jameson's document).</li>
+            <li>New decision point: "BANT answers logged on the Salesforce Account?"</li>
+            <li>Dominique is the pilot caller, to be confirmed.</li>
+            <li>The Q-04 step uses the existing Canva template.</li>
+          </ul></div>
+        <div class="card"><span class="tag">BOARD 4 B</span><h3>Opportunity and contract</h3>
+          <ul class="plain">
+            <li>BANT moved from the Opportunity to the Account record.</li>
+            <li>New step: when a contract ends, the Contract record closes and the Account stays Active if another partnership remains.</li>
+            <li>New step: contract partners are reviewed for strategic potential.</li>
+            <li>Note on the Account fields Type of Partner and Relationship Status. The old Type field is removed.</li>
+          </ul></div>
+      </div>
+      <p><b>Board 2 was not changed.</b></p>
+    </section>
+
+    <!-- SALESFORCE -->
+    <section id="salesforce">
+      <h2>What is built in Salesforce</h2>
+      <h3 style="margin-top:0">The BANT fields on the Account</h3>
+      <p>B.A.N.T. stands for Budget, Authority, Need and Timeline. The answers are saved on the Account, not on the Opportunity, so every discovery call lives in one place. There are <b>12 new Account fields</b>.</p>
+      <div class="card bant" style="margin-top:1.5rem">
+        <div class="brow"><div class="bletter" aria-hidden="true">B</div><h4>Budget</h4>
+          <dl class="fields"><div class="f"><dt>Budget Status</dt><dd><ul class="chips"><li class="chip">Approved budget</li><li class="chip">Exploring or planning</li><li class="chip">Unknown</li></ul></dd></div></dl></div>
+        <div class="brow"><div class="bletter" aria-hidden="true">A</div><h4>Authority</h4>
+          <dl class="fields"><div class="f"><dt>Decision Makers</dt><dd>Free text: who is in charge and who else must be involved. Each person named should also exist as a Contact on the Account. Contacts show on the right side of the Account page.</dd></div></dl></div>
+        <div class="brow"><div class="bletter" aria-hidden="true">N</div><h4>Need</h4>
+          <dl class="fields">
+            <div class="f"><dt>Language Tracks Needed</dt><dd>Multi-select: Basic English, Spanish, Arabic, Chinese, and English, Spanish, Arabic, Chinese for Professionals.</dd></div>
+            <div class="f"><dt>Target Audience</dt><dd>Multi-select: Customer-facing, Management, Other.</dd></div>
+            <div class="f"><dt>Participants (Approx.)</dt><dd>Number.</dd></div>
+            <div class="f"><dt>Delivery Format</dt><dd>Virtual, In-person, Hybrid.</dd></div>
+            <div class="f"><dt>Training Location</dt><dd>Text, for In-person and Hybrid.</dd></div>
+            <div class="f"><dt>Primary Challenge or Goal</dt><dd>Free text, used to build the proposal.</dd></div>
+          </dl></div>
+        <div class="brow"><div class="bletter" aria-hidden="true">T</div><h4>Timeline</h4>
+          <dl class="fields"><div class="f"><dt>Desired Start</dt><dd><ul class="chips"><li class="chip">1-3 months</li><li class="chip">3-6 months</li><li class="chip">6+ months</li><li class="chip">Not sure</li></ul></dd></div></dl></div>
+      </div>
+      <div class="grid2" style="margin-top:1rem">
+        <div class="card mini"><h4>Call result</h4>
+          <p><b>Discovery Call Date</b> and <b>Discovery Outcome</b></p>
+          <ul class="chips" style="margin-top:.75rem"><li class="chip o">Qualified (SQL)</li><li class="chip">Not ready</li><li class="chip">Rejected</li></ul></div>
+        <div class="card mini"><h4>Helper field</h4>
+          <p><b>Is Contract Partner</b>, an automatic checkbox explained below.</p></div>
+      </div>
+      <p>The prospect's role is not a BANT field. It is captured on the first form and stored on the Contact record. Other decision makers are separate Contact records on the Account. A no-show is not a Discovery Outcome, because the outcome is only set after a call happens (see Decision 2).</p>
+
+      <h3>Why the BANT section only shows for Contract Partners</h3>
+      <div class="card">
+        <p>Type of Partner is a multi-select field, so one Account can be a Program Host Partner and a Contract Partner at the same time. Salesforce cannot use a multi-select value as a simple yes or no test for showing a section. So I added a helper field called <b>Is Contract Partner</b>. It is a formula checkbox that is checked automatically whenever Contract Partner is one of the selected partner types, even when other types are selected too. Nobody edits it.</p>
+        <p>The BANT section on the Account page is set to show only when Is Contract Partner is checked. Accounts that are not Contract Partners never see the section, and the validation rules below never apply to them. If an Account's Type of Partner changes, the checkbox updates by itself and the section appears or disappears. The test account is a Contract Partner, so it shows the section.</p>
+      </div>
+
+
+      <figure class="viz">
+        <span class="ill">Illustration of how the checkbox is set</span>
+        <div class="rule" role="img" aria-label="Two examples. When Type of Partner includes Contract Partner, even together with Program Host Partner, Is Contract Partner is checked and the BANT section shows. When Type of Partner has only Program Host Partner, Is Contract Partner is not checked and the BANT section is hidden.">
+          <div class="rrow" aria-hidden="true">
+            <div class="rbox"><span class="k">Type of Partner (multi-select)</span><span class="v"><span class="pill">Program Host Partner</span><span class="pill">Contract Partner</span></span></div>
+            <div class="rarrow"></div>
+            <div class="rbox"><span class="k">Is Contract Partner</span><span class="v"><span class="cbx on"></span>Checked</span></div>
+            <div class="rarrow"></div>
+            <div class="rbox out"><span class="k">BANT section</span><span class="v">Shown</span></div>
+          </div>
+          <div class="rrow" aria-hidden="true">
+            <div class="rbox"><span class="k">Type of Partner (multi-select)</span><span class="v"><span class="pill">Program Host Partner</span></span></div>
+            <div class="rarrow"></div>
+            <div class="rbox"><span class="k">Is Contract Partner</span><span class="v"><span class="cbx"></span>Not checked</span></div>
+            <div class="rarrow"></div>
+            <div class="rbox out off"><span class="k">BANT section</span><span class="v">Hidden</span></div>
+          </div>
+        </div>
+        <figcaption><b>How the checkbox is set</b>Nobody edits it. It follows Type of Partner.</figcaption>
+      </figure>
+
+      <div class="mocks">
+        <figure class="viz">
+          <span class="ill">Illustration, not real data</span>
+          <div role="img" aria-label="Mock-up of an Account page. Type of Partner shows Program Host Partner and Contract Partner. Is Contract Partner is checked. The BANT section is shown, with Budget Status, Decision Makers, Language Tracks Needed, Desired Start and Discovery Outcome.">
+            <div class="acct" aria-hidden="true">
+              <div class="acct-h"><span>Account</span><span>Example Account A</span></div>
+              <div class="acct-r"><span class="k">Type of Partner</span><span class="v"><span class="pill">Program Host Partner</span><span class="pill">Contract Partner</span></span></div>
+              <div class="acct-r"><span class="k">Is Contract Partner</span><span class="v"><span><span class="cbx on"></span>Checked</span></span></div>
+              <div class="bantbox"><div class="bh">BANT</div>
+                <div class="br"><span>Budget Status</span><span class="bar" style="width:55%"></span></div>
+                <div class="br"><span>Decision Makers</span><span class="bar" style="width:80%"></span></div>
+                <div class="br"><span>Language Tracks Needed</span><span class="bar" style="width:65%"></span></div>
+                <div class="br"><span>Desired Start</span><span class="bar" style="width:40%"></span></div>
+                <div class="br"><span>Discovery Outcome</span><span class="bar" style="width:50%"></span></div>
+              </div>
+            </div>
+          </div>
+          <figcaption><b>Contract Partner Account</b>The BANT section shows.</figcaption>
+        </figure>
+        <figure class="viz">
+          <span class="ill">Illustration, not real data</span>
+          <div role="img" aria-label="Mock-up of an Account page. Type of Partner shows Program Host Partner only. Is Contract Partner is not checked. The BANT section is not shown.">
+            <div class="acct" aria-hidden="true">
+              <div class="acct-h"><span>Account</span><span>Example Account B</span></div>
+              <div class="acct-r"><span class="k">Type of Partner</span><span class="v"><span class="pill">Program Host Partner</span></span></div>
+              <div class="acct-r"><span class="k">Is Contract Partner</span><span class="v"><span><span class="cbx"></span>Not checked</span></span></div>
+              <div class="hidden-box">BANT section not shown</div>
+            </div>
+          </div>
+          <figcaption><b>Account that is not a Contract Partner</b>The BANT section stays hidden.</figcaption>
+        </figure>
+      </div>
+
+      <h3>Validation rules</h3>
+      <p>A validation rule blocks a save when something is missing. Two rules are active. Both apply only to Contract Partner Accounts and only when Discovery Outcome is set to Qualified (SQL). Not ready and Rejected save without BANT answers.</p>
+      <div class="grid2" style="margin-top:1rem">
+        <div class="card"><h4>BANT required for Qualified (SQL)</h4>
+          <p>The save is blocked if any of these is empty: Budget Status, Language Tracks Needed, Target Audience, Participants, Delivery Format, Desired Start, Discovery Call Date, Decision Makers, Primary Challenge or Goal.</p></div>
+        <div class="card"><h4>Training Location required</h4>
+          <p>The save is blocked if Delivery Format is In-person or Hybrid and Training Location is empty.</p></div>
+      </div>
+      <p>The rules do not check that Contacts exist for the decision makers. A Salesforce validation rule cannot count related Contacts, so that check would live in the automation (see Decision 3).</p>
+
+      <h3>Who can see and edit the fields</h3>
+      <p>Access comes from one permission set, <b>BANT Discovery Fields</b>. It gives read and edit on the BANT fields and read only on the helper checkbox. It is assigned to 16 internal staff users, including Chantelle. Community portal, guest and integration users were left out on purpose. New staff do not get it automatically, so someone has to assign it. I did not find an active Salesforce user named Jameson, so he may need to see the Account page on a shared screen or be given access.</p>
+    </section>
+
+    <!-- NOT CONNECTED -->
+    <section id="notconnected">
+      <h2>What is not connected yet</h2>
+      <div class="card"><ul class="plain" style="margin-top:0;margin-bottom:0">
+        <li>The Jotform is not connected to Salesforce or HubSpot. A submission does not create an Account, Contact or Opportunity, and nothing syncs.</li>
+        <li>The HubSpot meeting scheduler is not connected to Salesforce.</li>
+        <li>Opportunity creation is not built. It waits for the decisions below.</li>
+        <li>Nothing sets Discovery Outcome automatically. The caller sets it by hand after the discovery call.</li>
+      </ul></div>
+    </section>
+
+    <!-- DECISION 1 -->
+    <section id="d1" class="decision">
+      <div class="dhead">
+        <h2><span class="dn">Decision 1<span class="sr">:</span></span> <span class="dt">structure of the Opportunity</span></h2>
+        <p class="tally" data-tally="d1"></p>
+      </div>
+      <p>This is my proposal. Feel free to decide what's best. It is built so the automation has one clear trigger.</p>
+      <h3>What exists today</h3>
+      <div class="card"><p>The Opportunity object already holds <b>66 Opportunities on the Contract record type</b>. They sit in stages such as Prospecting, Lead Generation, Lead Qualification, Commitment, Implementation, Relationship Management, Closed Won and Closed Lost, plus a few donation-style stages (Awarded, Declined, Posted). The stage list is shared by every record type. The Opportunity also carries some fields from an older request form that overlap with BANT, so I would not reuse them.</p></div>
+
+      <h3>Proposed structure</h3>
+      <div class="card"><ul class="plain" style="max-width:none">
+        <li><b>Record type:</b> a new Contracted Services Opportunity record type, separate from the existing Contract one, so stages and reports stay clean. The alternative is to reuse Contract (I would not, honestly).</li>
+        <li><b>One Opportunity per engagement,</b> covering every language track the prospect needs, not one Opportunity per language.</li>
+        <li><b>Created automatically</b> when Discovery Outcome is set to Qualified (SQL). The alternative is to create it when the Proposal Call is booked. I recommend Qualified (SQL), because the booking happens in HubSpot, which is not connected yet, and because the validation rule already guarantees the BANT data is complete at that moment.</li>
+        <li><b>No duplicate:</b> if the Account already has an open Contracted Services Opportunity, a second one is not created.
+          <div class="note"><b>Lucas's note</b>Does this make sense? Do we want overlapping contracted services opportunities? Would this realistically happen?</div></li>
+        <li><b>Owner:</b> Chantelle. The caller stays recorded on the Account. The Contacts on the Account (the prospect and the decision makers) are added to the Opportunity as contact roles.</li>
+        <li><b>BANT stays on the Account</b> and is not copied to the Opportunity.
+          <div class="note"><b>Lucas's note</b>We could copy if this makes sense or helps with UI.</div></li>
+        <li><b>Fields:</b> Amount (estimated value), Close Date, Lead Source (Contracted Services form) and Next Step are a few I can think of.</li>
+        <li><b>Renewals:</b> when a contract ends, a new Opportunity on the same Account, marked as a renewal, instead of reopening the old one?</li>
+      </ul></div>
+
+      <h3>Proposed stages, in order <span style="font-weight:500;color:var(--muted);font-size:1rem">(please discuss them)</span></h3>
+      <div class="stages-wrap">
+      <ol class="stages">
+        <li class="stage"><div class="n">1</div><div class="t">Qualified (SQL)</div><div class="d">Created automatically. Chantelle is notified.</div></li>
+        <li class="stage"><div class="n">2</div><div class="t">Proposal Call Scheduled</div><div class="d">The proposal call is booked.</div></li>
+        <li class="stage"><div class="n">3</div><div class="t">Proposal Sent</div><div class="d">With the prospect. Existing stage Proposal/Review could be reused.</div></li>
+        <li class="stage"><div class="n">4</div><div class="t">Commitment</div><div class="d">Verbal yes, contract being prepared. Already exists.</div></li>
+        <li class="stage won"><div class="n">5</div><div class="t">Closed Won</div><div class="d">Contract signed. The Contract record takes over (Board 4 B).</div></li>
+        <li class="stage lost"><div class="n">6</div><div class="t">Closed Lost</div><div class="d">With a lost reason.</div></li>
+      </ol>
+      </div>
+
+      <h3>Record your decisions</h3>
+      <div class="card drows">
+        <div class="drow"><label class="dtext" for="dec_recordtype">Opportunity record type</label>
+          <select id="dec_recordtype" data-save="dec_recordtype" data-label="Opportunity record type"><option value="">Not decided</option><option>New Contracted Services record type</option><option>Reuse the existing Contract record type</option><option>Other (see notes)</option></select></div>
+        <div class="drow"><label class="dtext" for="dec_trigger">When the Opportunity is created</label>
+          <select id="dec_trigger" data-save="dec_trigger" data-label="When the Opportunity is created"><option value="">Not decided</option><option>When Discovery Outcome is Qualified (SQL)</option><option>When the Proposal Call is booked</option><option>Other (see notes)</option></select></div>
+        <div class="drow"><label class="dtext" for="dec_owner">Opportunity owner</label>
+          <select id="dec_owner" data-save="dec_owner" data-label="Opportunity owner"><option value="">Not decided</option><option>Chantelle, from the start</option><option>Caller until Qualified (SQL), then Chantelle</option><option>Other (see notes)</option></select></div>
+        <div class="drow"><label class="dtext" for="dec_oneopp">One Opportunity per engagement (all language tracks)</label>
+          <select id="dec_oneopp" data-save="dec_oneopp" data-label="One Opportunity per engagement"><option value="">Not decided</option><option>Agreed</option><option>Change (see notes)</option></select></div>
+        <div class="drow"><label class="dtext" for="dec_dup">Block a second open Opportunity on the same Account</label>
+          <select id="dec_dup" data-save="dec_dup" data-label="Block a second open Opportunity"><option value="">Not decided</option><option>Yes, block it</option><option>No, allow overlapping Opportunities</option><option>Other (see notes)</option></select></div>
+        <div class="drow"><label class="dtext" for="dec_copybant">Copy BANT answers onto the Opportunity</label>
+          <select id="dec_copybant" data-save="dec_copybant" data-label="Copy BANT onto the Opportunity"><option value="">Not decided</option><option>No, keep BANT on the Account only</option><option>Yes, copy it</option><option>Other (see notes)</option></select></div>
+        <div class="drow"><label class="dtext" for="dec_renewal">Renewals</label>
+          <select id="dec_renewal" data-save="dec_renewal" data-label="Renewals"><option value="">Not decided</option><option>New Opportunity marked as a renewal</option><option>Reopen the old Opportunity</option><option>Other (see notes)</option></select></div>
+        <div class="drow"><label class="dtext" for="dec_stages">Stage list</label>
+          <select id="dec_stages" data-save="dec_stages" data-label="Stage list"><option value="">Not decided</option><option>Agreed as proposed</option><option>Change (see notes)</option></select></div>
+      </div>
+      <div class="card notebox"><div class="field"><label for="notes_d1">Notes on Decision 1</label><span class="hint" id="hint_d1">Changes to stages, fields, owner, anything Jameson says.</span>
+        <textarea id="notes_d1" aria-describedby="hint_d1" data-save="notes_d1" data-label="Notes on Decision 1" placeholder="Type here"></textarea></div></div>
+    </section>
+
+    <!-- DECISION 2 -->
+    <section id="d2" class="decision">
+      <div class="dhead">
+        <h2><span class="dn">Decision 2<span class="sr">:</span></span> <span class="dt">does the flowchart stand?</span></h2>
+        <p class="tally" data-tally="d2"></p>
+      </div>
+      <p>My view is that the main path stands: form, immediate call, discovery call with BANT, qualification, Opportunity, contract. The part up to Qualified (SQL) is ready to automate once the points below have an answer. I build the automations exactly on the flowchart, so any step without an answer to "what if this does not happen" becomes a gap in the automation. Please check that the boards answer each of these. Tick the box when a point is settled.</p>
+      <ul class="qlist card" id="q2" style="margin-top:1.5rem">
+        <li><input type="checkbox" id="chk_q1" data-save="chk_q1" data-label="Immediate call, no answer and no booking: attempts, days and final status" aria-labelledby="lbl_q1"><div class="q"><label id="lbl_q1" for="chk_q1">The lead does not answer the immediate call and does not book. How many attempts, over how many days, and what is the final status?</label>
+          <div class="note"><b>Lucas's note</b>Let's make sure an immediate call is something we'll pursue or that we're ready for.</div></div></li>
+        <li><input type="checkbox" id="chk_q2" data-save="chk_q2" data-label="No-show path: reschedule, then what" aria-labelledby="lbl_q2"><div class="q"><label id="lbl_q2" for="chk_q2">The lead books but does not show up. A no-show is not a Discovery Outcome, so it needs its own path: reschedule, then what?</label></div></li>
+        <li><input type="checkbox" id="chk_q3" data-save="chk_q3" data-label="Not ready and Rejected follow-up and Relationship Status" aria-labelledby="lbl_q3"><div class="q"><label id="lbl_q3" for="chk_q3">Not ready: who follows up, when, and does the lead go into a HubSpot nurture? Rejected: is the Account kept, and with which Relationship Status?</label></div></li>
+        <li><input type="checkbox" id="chk_q4" data-save="chk_q4" data-label="What answers are required to be Qualified (SQL)" aria-labelledby="lbl_q4"><div class="q"><label id="lbl_q4" for="chk_q4">Can a lead be Qualified (SQL) when Budget Status is Unknown or Desired Start is Not sure? Today the rule only requires the fields to be filled in, not a particular answer. BANT scoring is not defined, so we could at least set what answers are required to be Qualified (SQL).</label></div></li>
+        <li><input type="checkbox" id="chk_q5" data-save="chk_q5" data-label="Duplicates: matching to an existing Account and Contact" aria-labelledby="lbl_q5"><div class="q"><label id="lbl_q5" for="chk_q5">Duplicates: how a new submission is matched to an existing Account and Contact, and what happens when a second person from the same organization submits.</label>
+          <div class="note"><b>Lucas's note</b>Not likely, but it is worth raising it.</div></div></li>
+        <li><input type="checkbox" id="chk_q6" data-save="chk_q6" data-label="Relationship Status value at each step" aria-labelledby="lbl_q6"><div class="q"><label id="lbl_q6" for="chk_q6">Relationship Status: which value is set at each step, for example when the status becomes Active after Closed Won.</label></div></li>
+        <li><input type="checkbox" id="chk_q7" data-save="chk_q7" data-label="Ownership: caller until Qualified (SQL), Chantelle after" aria-labelledby="lbl_q7"><div class="q"><label id="lbl_q7" for="chk_q7">Ownership: the caller owns the lead until Qualified (SQL) and Chantelle owns it after. Please confirm.</label>
+          <div class="note"><b>Lucas's note</b>I'd go with Chantelle to make things easier perhaps.</div></div></li>
+        <li><input type="checkbox" id="chk_q8" data-save="chk_q8" data-label="Notification to Chantelle when an Opportunity is created" aria-labelledby="lbl_q8"><div class="q"><label id="lbl_q8" for="chk_q8">Notification: how Chantelle is told that an Opportunity was created (task, email or another channel).</label></div></li>
+        <li><input type="checkbox" id="chk_q9" data-save="chk_q9" data-label="Source of truth for lead status" aria-labelledby="lbl_q9"><div class="q"><label id="lbl_q9" for="chk_q9">Source of truth: once the Jotform is connected, Salesforce and HubSpot should hold the lead status, although Salesforce should be the priority.</label>
+          <div class="note"><b>Lucas's note</b>HubSpot is needed for automations.</div></div></li>
+      </ul>
+      <div class="card drows">
+        <div class="drow"><label class="dtext" for="dec_immediate">Immediate phone call after the form</label>
+          <select id="dec_immediate" data-save="dec_immediate" data-label="Immediate phone call after the form"><option value="">Not decided</option><option>Pursue it</option><option>Pilot first with Dominique</option><option>Drop it</option><option>Other (see notes)</option></select></div>
+        <div class="drow"><label class="dtext" for="dec_flow">Does the main flowchart path stand?</label>
+          <select id="dec_flow" data-save="dec_flow" data-label="Main flowchart path stands"><option value="">Not decided</option><option>Yes, as it is</option><option>Yes, after the points above are answered</option><option>No (see notes)</option></select></div>
+      </div>
+      <div class="card notebox"><div class="field"><label for="notes_d2">Notes on Decision 2</label><span class="hint" id="hint_d2">Answers to the points above, what the boards still need.</span>
+        <textarea id="notes_d2" aria-describedby="hint_d2" data-save="notes_d2" data-label="Notes on Decision 2" placeholder="Type here"></textarea></div></div>
+    </section>
+
+    <!-- DECISION 3 -->
+    <section id="d3" class="decision">
+      <div class="dhead">
+        <h2><span class="dn">Decision 3<span class="sr">:</span></span> <span class="dt">anything else needed?</span></h2>
+        <p class="tally" data-tally="d3"></p>
+      </div>
+      <ul class="qlist card" id="q3">
+        <li><input type="checkbox" id="chk_e1" data-save="chk_e1" data-label="Pilot caller: confirm Dominique" aria-labelledby="lbl_e1"><div class="q"><label id="lbl_e1" for="chk_e1"><b>Pilot caller:</b> confirm Dominique for the pilot of the immediate call and the BANT script.</label></div></li>
+        <li><input type="checkbox" id="chk_e2" data-save="chk_e2" data-label="Access: who else needs the BANT permission set" aria-labelledby="lbl_e2"><div class="q"><label id="lbl_e2" for="chk_e2"><b>Access:</b> who else needs the BANT permission set?</label></div></li>
+        <li><input type="checkbox" id="chk_e3" data-save="chk_e3" data-label="Review the 2 existing Contract Partner Accounts" aria-labelledby="lbl_e3"><div class="q"><label id="lbl_e3" for="chk_e3"><b>Existing Contract Partner Accounts:</b> 2 Accounts are marked Contract Partner today, one of them the test account. Review the list, because these Accounts now show the BANT section.</label></div></li>
+        <li><input type="checkbox" id="chk_e4" data-save="chk_e4" data-label="Opportunity sign-off: record type, trigger, stage list" aria-labelledby="lbl_e4"><div class="q"><label id="lbl_e4" for="chk_e4"><b>Opportunity:</b> sign-off on the record type, the creation trigger and the stage list in Decision 1.</label></div></li>
+        <li><input type="checkbox" id="chk_e5" data-save="chk_e5" data-label="Testing plan: build, then test on the test account" aria-labelledby="lbl_e5"><div class="q"><label id="lbl_e5" for="chk_e5"><b>Testing:</b> after the decisions, I build the automation and test it on the test account before it goes live.</label></div></li>
+      </ul>
+      <div class="card notebox"><div class="field"><label for="notes_d3">Notes on Decision 3</label><span class="hint" id="hint_d3">Anything missing from this list.</span>
+        <textarea id="notes_d3" aria-describedby="hint_d3" data-save="notes_d3" data-label="Notes on Decision 3" placeholder="Type here"></textarea></div></div>
+    </section>
+
+    <!-- NOTES -->
+    <section id="notes">
+      <h2>Notes and questions</h2>
+      <p>Use these boxes during the meeting. Everything you type stays in this browser only and is saved as you go. Nothing is sent anywhere until you download the file and share it yourself.</p>
+      <div class="grid2" style="margin-top:1.5rem">
+        <div class="field"><label for="notes_questions">Questions for Lucas or the team</label><span class="hint" id="hint_questions">Anything to clarify before the automation is built.</span>
+          <textarea class="big" id="notes_questions" aria-describedby="hint_questions" data-save="notes_questions" data-label="Questions" placeholder="Type here"></textarea></div>
+        <div class="field"><label for="notes_actions">Action items</label><span class="hint" id="hint_actions">Who does what, and by when.</span>
+          <textarea class="big" id="notes_actions" aria-describedby="hint_actions" data-save="notes_actions" data-label="Action items" placeholder="Type here"></textarea></div>
+      </div>
+      <div class="field" style="margin-top:1.5rem"><label for="notes_general">General meeting notes</label>
+        <textarea class="big" id="notes_general" data-save="notes_general" data-label="General meeting notes" placeholder="Type here"></textarea></div>
+
+      <div class="exportpanel">
+        <div>
+          <h3>Save your notes</h3>
+          <p>The file lists the decisions you picked, which points were ticked off, and everything you wrote. Download it and send it to Lucas.</p>
+        </div>
+        <div class="toolbar">
+          <button class="btn primary" id="dl" type="button">Download notes (.txt)</button>
+          <button class="btn ghost" id="cp" type="button">Copy notes to clipboard</button>
+          <button class="btn text" id="clr" type="button">Clear everything</button>
+        </div>
+        <span class="savednote" id="savedNote" role="status">Saved in this browser.</span>
+      </div>
+    </section>
+
+    <!-- SOURCES -->
+    <section id="sources">
+      <h2>Sources</h2>
+      <ul class="plain">
+        <li>Meeting with Chantelle (1:1), December 3, 2026, recorded in Fathom.</li>
+        <li>Meeting on November 13, 2026, recorded in Fathom, for the BANT questions.</li>
+        <li>Miro board: <a href="https://miro.com/app/board/uXjVEH8grns=/" target="_blank" rel="noopener">miro.com/app/board/uXjVEH8grns=/</a></li>
+      </ul>
+    </section>
+
+    <footer><span>ReDefiners World Languages</span><span>Prepared by Lucas Blanco, Marketing Director</span><span>Internal briefing, December 2026</span></footer>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var KEY='rd-contracted-services-briefing-v1';
+  var els=[].slice.call(document.querySelectorAll('[data-save]'));
+  var state={};
+  try{ state=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ state={}; }
+  var noteEl=document.getElementById('savedNote');
+  var toastEl=document.getElementById('toast');
+  var storageOk=true;
+  var toastTimer;
+
+  function toast(msg){ toastEl.textContent=msg; toastEl.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(function(){toastEl.classList.remove('show');},2200); }
+  function persist(){
+    try{ localStorage.setItem(KEY,JSON.stringify(state)); noteEl.textContent='Saved in this browser.'; }
+    catch(e){ storageOk=false; noteEl.textContent='Could not save in this browser. Download your notes before closing the page.'; }
+  }
+
+  // Progress counts per decision section (display only)
+  var tallies={
+    d1:{label:'decided',total:0,done:function(){return els.filter(function(e){return e.tagName==='SELECT'&&e.getAttribute('data-save').indexOf('dec_')===0&&e.closest('#d1')&&e.value;}).length;},sel:'#d1 select'},
+    d2:{label:'points settled',total:0,done:function(){return els.filter(function(e){return e.type==='checkbox'&&e.getAttribute('data-save').indexOf('chk_q')===0&&e.checked;}).length;},sel:'#q2 input[type=checkbox]'},
+    d3:{label:'done',total:0,done:function(){return els.filter(function(e){return e.type==='checkbox'&&e.getAttribute('data-save').indexOf('chk_e')===0&&e.checked;}).length;},sel:'#q3 input[type=checkbox]'}
+  };
+  function updateTallies(){
+    Object.keys(tallies).forEach(function(k){
+      var t=tallies[k]; var total=document.querySelectorAll(t.sel).length; var n=t.done();
+      var main=document.querySelector('[data-tally="'+k+'"]'); if(main) main.textContent=n+' of '+total+' '+t.label;
+      var nav=document.querySelector('[data-navtally="'+k+'"]');
+      if(nav){ nav.textContent=n+'/'+total; nav.classList.toggle('full',n===total&&total>0); }
+    });
+  }
+
+  function markRow(el){
+    if(el.type==='checkbox'){ var li=el.closest('li'); if(li) li.classList.toggle('done',el.checked); }
+    else if(el.tagName==='SELECT'){ var r=el.closest('.drow'); if(r) r.classList.toggle('set',!!el.value); }
+  }
+
+  els.forEach(function(el){
+    var k=el.getAttribute('data-save');
+    if(k in state){ if(el.type==='checkbox'){ el.checked=!!state[k]; } else { el.value=state[k]; } }
+    markRow(el);
+    var evt=(el.tagName==='TEXTAREA')?'input':'change';
+    el.addEventListener(evt,function(){ state[k]=(el.type==='checkbox')?el.checked:el.value; markRow(el); updateTallies(); persist(); });
+  });
+  updateTallies();
+
+  function build(){
+    var d=new Date();
+    var pad=function(n){return (n<10?'0':'')+n;};
+    var stamp=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes());
+    var L=[];
+    L.push('CONTRACTED SERVICES FUNNEL BRIEFING: MEETING NOTES');
+    L.push('ReDefiners World Languages');
+    L.push('Briefing prepared by Lucas Blanco, Marketing Director');
+    L.push('Notes saved: '+stamp);
+    L.push('');
+    function lab(el){ return el.getAttribute('data-label'); }
+    var selects=els.filter(function(e){return e.tagName==='SELECT';});
+    var d1=selects.filter(function(e){return e.getAttribute('data-save').indexOf('dec_')===0;});
+    L.push('DECISIONS');
+    L.push('---------');
+    d1.forEach(function(e){ L.push(lab(e)+': '+(e.value||'Not decided')); });
+    L.push('');
+    var checks=els.filter(function(e){return e.type==='checkbox';});
+    var c2=checks.filter(function(e){return e.getAttribute('data-save').indexOf('chk_q')===0;});
+    var c3=checks.filter(function(e){return e.getAttribute('data-save').indexOf('chk_e')===0;});
+    L.push('DECISION 2: FLOWCHART POINTS');
+    L.push('----------------------------');
+    c2.forEach(function(e){ L.push((e.checked?'[x] ':'[ ] ')+lab(e)); });
+    L.push('');
+    L.push('DECISION 3: ANYTHING ELSE NEEDED');
+    L.push('--------------------------------');
+    c3.forEach(function(e){ L.push((e.checked?'[x] ':'[ ] ')+lab(e)); });
+    L.push('');
+    var tas=els.filter(function(e){return e.tagName==='TEXTAREA';});
+    tas.forEach(function(e){
+      var h=lab(e).toUpperCase();
+      L.push(h); L.push(new Array(h.length+1).join('-'));
+      L.push(e.value.trim()||'(empty)');
+      L.push('');
+    });
+    return L.join('\n');
+  }
+
+  document.getElementById('dl').addEventListener('click',function(){
+    var text=build();
+    var d=new Date(); var pad=function(n){return (n<10?'0':'')+n;};
+    var name='contracted-services-meeting-notes-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'.txt';
+    var blob=new Blob([text],{type:'text/plain;charset=utf-8'});
+    var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(a.href);},1000);
+    toast('Notes downloaded');
+  });
+  document.getElementById('navExport').addEventListener('click',function(){ document.getElementById('dl').click(); });
+  document.getElementById('cp').addEventListener('click',function(){
+    var text=build();
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){toast('Notes copied');},function(){toast('Copy blocked. Use Download instead.');});
+    } else { toast('Copy not available. Use Download instead.'); }
+  });
+  document.getElementById('clr').addEventListener('click',function(){
+    if(!window.confirm('Clear all decisions, ticks and notes on this page? This cannot be undone.')) return;
+    state={}; try{localStorage.removeItem(KEY);}catch(e){}
+    els.forEach(function(el){ if(el.type==='checkbox'){el.checked=false;} else {el.value='';} markRow(el); });
+    updateTallies();
+    toast('Cleared');
+  });
+
+  // Active section in the side menu: the last section whose top has passed 30% of the window height
+  var links=[].slice.call(document.querySelectorAll('#navlist a'));
+  var secs=links.map(function(a){ return {a:a,el:document.getElementById(a.getAttribute('href').slice(1))}; }).filter(function(s){return s.el;});
+  var current=null, ticking=false;
+  function setActive(a){
+    if(a===current) return; current=a;
+    links.forEach(function(l){ l.classList.remove('active'); l.removeAttribute('aria-current'); });
+    if(a){ a.classList.add('active'); a.setAttribute('aria-current','location');
+      var navEl=a.closest('nav'); if(navEl&&navEl.scrollWidth>navEl.clientWidth&&navEl.scrollHeight<=navEl.clientHeight+2){ /* horizontal strip */ a.scrollIntoView({block:'nearest',inline:'nearest'}); }
+    }
+  }
+  function spy(){
+    ticking=false;
+    var line=window.innerHeight*0.3, pick=secs[0]?secs[0].a:null;
+    for(var i=1;i<secs.length;i++){ if(secs[i].el.getBoundingClientRect().top<=line) pick=secs[i].a; }
+    if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4&&secs.length) pick=secs[secs.length-1].a;
+    setActive(pick);
+  }
+  window.addEventListener('scroll',function(){ if(!ticking){ ticking=true; requestAnimationFrame(spy); } },{passive:true});
+  window.addEventListener('resize',spy);
+  spy();
+})();
+</script>
+</body>
+</html>
